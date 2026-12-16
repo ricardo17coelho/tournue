@@ -5,11 +5,10 @@ import { createVueI18nAdapter } from 'vuetify/locale/adapters/vue-i18n'
 import i18n from '@/i18n'
 import { savedThemeMode } from '@/lib/theme'
 
-import '@fontsource/roboto/400.css'
-import '@fontsource/roboto/500.css'
-import '@fontsource/roboto/700.css'
-import '@fontsource/roboto/900.css'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/outfit'
 import 'vuetify/styles'
+import '@/styles/app.css'
 
 export default createVuetify({
   icons: { defaultSet: 'mdi', aliases, sets: { mdi } },
@@ -19,26 +18,36 @@ export default createVuetify({
     themes: {
       light: {
         colors: {
-          primary: '#0B6E4F',
-          secondary: '#F2C14E',
-          live: '#E5383B',
-          background: '#F6F7F5',
+          'primary': '#0A7B55',
+          'secondary': '#E9A817',
+          'accent': '#2563EB',
+          'live': '#E11D48',
+          'background': '#F5F7F6',
+          'surface': '#FFFFFF',
+          'surface-variant': '#EEF2F0',
+          'on-surface-variant': '#1F2A25',
         },
       },
       dark: {
         colors: {
-          primary: '#3BB08F',
-          secondary: '#F2C14E',
-          live: '#FF5A5F',
-          background: '#111614',
-          surface: '#1A211E',
+          'primary': '#34D399',
+          'secondary': '#FBBF24',
+          'accent': '#60A5FA',
+          'live': '#FB4D6D',
+          'background': '#0A0F0D',
+          'surface': '#121916',
+          'surface-variant': '#1B2420',
+          'on-surface-variant': '#E3ECE7',
         },
       },
     },
   },
   defaults: {
-    VCard: { rounded: 'lg' },
-    VBtn: { rounded: 'lg' },
+    VCard: { rounded: 'xl', flat: true },
+    VBtn: { rounded: 'lg', class: 'text-none font-weight-semibold' },
+    VTab: { rounded: 'lg', class: 'text-none font-weight-semibold' },
+    VChip: { rounded: 'lg' },
+    VDialog: { scrim: 'rgba(0,0,0,0.55)' },
     VTextField: { variant: 'outlined', density: 'comfortable' },
     VTextarea: { variant: 'outlined', density: 'comfortable' },
     VSelect: { variant: 'outlined', density: 'comfortable' },

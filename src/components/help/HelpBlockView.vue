@@ -5,9 +5,9 @@
     <li v-for="(item, i) in block.items" :key="i" class="mb-1"><RichText :text="item" /></li>
   </ul>
 
-  <ol v-else-if="block.type === 'steps'" class="help-steps mb-4">
+  <ol v-else-if="block.type === 'steps'" class="pa-0 mb-4">
     <li v-for="(item, i) in block.items" :key="i" class="d-flex ga-3 mb-3">
-      <v-avatar color="primary" size="28" variant="flat"><span class="text-body-2 font-weight-bold">{{ i + 1 }}</span></v-avatar>
+      <v-avatar color="primary" size="28" variant="flat"><span class="text-body-medium font-weight-bold">{{ i + 1 }}</span></v-avatar>
       <div class="pt-1"><RichText :text="item" /></div>
     </li>
   </ol>
@@ -36,7 +36,7 @@
 
     <tbody>
       <tr v-for="(row, i) in block.rows" :key="i">
-        <td v-for="(cell, j) in row" :key="j" :class="{ 'font-weight-medium text-no-wrap': j === 0 }"><RichText :text="cell" /></td>
+        <td v-for="(cell, j) in row" :key="j" :class="['py-2', { 'font-weight-medium text-no-wrap': j === 0 }]"><RichText :text="cell" /></td>
       </tr>
     </tbody>
   </v-table>
@@ -45,7 +45,7 @@
     <v-card-item :prepend-icon="mdiLightbulbOnOutline" :title="block.title" />
 
     <v-card-text class="pt-0">
-      <div v-for="(line, i) in block.lines" :key="i" class="font-monospace text-body-2"><RichText :text="line" /></div>
+      <div v-for="(line, i) in block.lines" :key="i" class="font-monospace text-body-medium"><RichText :text="line" /></div>
     </v-card-text>
   </v-card>
 
@@ -79,6 +79,5 @@
 </script>
 
 <style scoped>
-  .help-steps { list-style: none; padding: 0; }
-  .help-table td { vertical-align: top; padding-top: 8px !important; padding-bottom: 8px !important; }
+  .help-table td { vertical-align: top; }
 </style>

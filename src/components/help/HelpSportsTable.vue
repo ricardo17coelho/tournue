@@ -29,7 +29,7 @@
     </tbody>
   </v-table>
 
-  <p class="text-caption text-medium-emphasis mt-1">
+  <p class="text-body-small text-medium-emphasis mt-1">
     <v-icon color="secondary" :icon="mdiStar" size="x-small" /> {{ labels.defaultFormat }} ·
     <span class="text-disabled">{{ t('formats.double_elimination.name') }}</span> = {{ labels.soon }}
   </p>

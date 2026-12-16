@@ -1,90 +1,115 @@
 <template>
   <v-row>
     <v-col cols="12" md="5">
-      <v-card :title="t('participants.add')" variant="outlined">
-        <v-card-text>
-          <v-select v-model="kind" :items="kindItems" :label="t('participants.kind')" />
+      <div class="bg-surface border rounded-xl pa-5 pa-sm-6">
+        <div class="d-flex align-center ga-3 mb-5">
+          <v-avatar color="primary" rounded="lg" size="44" variant="tonal"><v-icon :icon="mdiAccountPlusOutline" /></v-avatar>
+          <div class="text-title-large font-weight-bold">{{ t('participants.add') }}</div>
+        </div>
 
-          <v-textarea
-            v-model="bulk"
-            auto-grow
-            :hint="t('participants.bulkHint')"
-            :label="t('participants.names')"
-            persistent-hint
-            rows="5"
-          />
-        </v-card-text>
+        <v-btn-toggle
+          v-if="kindItems.length > 1"
+          v-model="kind"
+          class="mb-4"
+          color="primary"
+          density="comfortable"
+          divided
+          mandatory
+          variant="outlined"
+        >
+          <v-btn v-for="k in kindItems" :key="k.value" :value="k.value">{{ k.title }}</v-btn>
+        </v-btn-toggle>
 
-        <v-card-actions>
+        <v-textarea
+          v-model="bulk"
+          auto-grow
+          :hint="t('participants.bulkHint')"
+          :label="t('participants.names')"
+          persistent-hint
+          rows="6"
+        />
+
+        <div class="d-flex mt-4">
           <v-spacer />
 
           <v-btn
             color="primary"
             :disabled="!bulk.trim()"
             :loading="busy"
+            :prepend-icon="mdiPlus"
+            size="large"
             variant="flat"
             @click="add"
           >
             {{ t('participants.addButton') }}
           </v-btn>
-        </v-card-actions>
-      </v-card>
+        </div>
+      </div>
     </v-col>
 
     <v-col cols="12" md="7">
-      <v-card variant="outlined">
-        <v-card-title class="d-flex align-center">
-          {{ t('participants.title', { n: participants.length }) }}
+      <div class="bg-surface border rounded-xl">
+        <div class="d-flex align-center pa-4 pb-2">
+          <div class="text-title-large font-weight-bold">{{ t('participants.title', { n: participants.length }) }}</div>
           <v-spacer />
 
           <v-btn
             :disabled="participants.length < 2"
             :prepend-icon="mdiShuffleVariant"
             size="small"
-            variant="text"
+            variant="tonal"
             @click="shuffleSeeds"
           >
             {{ t('participants.shuffle') }}
           </v-btn>
-        </v-card-title>
+        </div>
 
-        <v-list density="compact">
-          <v-list-item v-for="(p, i) in participants" :key="p.id">
-            <template #prepend>
-              <span class="text-medium-emphasis tabular mr-3" style="width: 2ch">{{ i + 1 }}</span>
-            </template>
+        <TransitionGroup class="pa-2 pt-1 ma-0" name="plist" tag="ol">
+          <li v-for="(p, i) in participants" :key="p.id" class="plist__item d-flex align-center ga-3 pa-2 rounded-lg">
+            <v-avatar class="tabular text-label-medium font-weight-bold text-disabled" size="26">{{ i + 1 }}</v-avatar>
+            <TeamAvatar :names="[p.name]" :size="32" />
 
-            <v-list-item-title>{{ p.name }}</v-list-item-title>
-            <v-list-item-subtitle>{{ t(`participants.kinds.${p.kind}`) }}</v-list-item-subtitle>
+            <div class="flex-1-1-0 overflow-hidden">
+              <div class="font-weight-medium text-truncate">{{ p.name }}</div>
+              <div class="text-body-small text-medium-emphasis">{{ t(`participants.kinds.${p.kind}`) }}</div>
+            </div>
 
-            <template #append>
-              <v-btn
-                :disabled="i === 0"
-                :icon="mdiArrowUp"
-                size="small"
-                variant="text"
-                @click="move(i, -1)"
-              />
+            <v-btn
+              :disabled="i === 0"
+              :icon="mdiChevronUp"
+              size="small"
+              variant="text"
+              @click="move(i, -1)"
+            />
 
-              <v-btn :icon="mdiDelete" size="small" variant="text" @click="remove(p.id)" />
-            </template>
-          </v-list-item>
+            <v-btn
+              :icon="mdiDeleteOutline"
+              size="small"
+              :title="t('common.delete')"
+              variant="text"
+              @click="remove(p.id)"
+            />
+          </li>
+        </TransitionGroup>
 
-          <v-list-item v-if="participants.length === 0" class="text-medium-emphasis">{{ t('participants.empty') }}</v-list-item>
-        </v-list>
-      </v-card>
+        <div v-if="participants.length === 0" class="pa-8 text-center text-medium-emphasis">
+          <v-icon class="mb-2" color="primary" :icon="mdiAccountGroupOutline" size="40" />
+          <div>{{ t('participants.empty') }}</div>
+        </div>
+      </div>
     </v-col>
   </v-row>
 </template>
 
 <script setup lang="ts">
   import type { ParticipantRow } from '@/lib/database.types'
-  import { mdiArrowUp, mdiDelete, mdiShuffleVariant } from '@mdi/js'
+  import { mdiAccountGroupOutline, mdiAccountPlusOutline, mdiChevronUp, mdiDeleteOutline, mdiPlus, mdiShuffleVariant } from '@mdi/js'
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { getSport } from '@/engine'
   import { addParticipants, removeParticipant, updateParticipant } from '@/services/tournaments'
   import { useToasts } from '@/stores/toasts'
+  import TeamAvatar from './TeamAvatar.vue'
 
   const props = defineProps<{ tournamentId: string, sport: string, participants: ParticipantRow[] }>()
   const { t } = useI18n()
@@ -131,3 +156,10 @@
     await persistOrder(ids)
   }
 </script>
+
+<style scoped>
+  .plist__item:hover { background: rgba(var(--v-theme-on-surface), 0.04); }
+  .plist-move { transition: transform 0.35s var(--t-ease); }
+  .plist-enter-from, .plist-leave-to { opacity: 0; transform: translateX(-8px); }
+  .plist-enter-active, .plist-leave-active { transition: all 0.25s var(--t-ease); }
+</style>

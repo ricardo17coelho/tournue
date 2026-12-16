@@ -3,7 +3,9 @@
     "dashboard": "My tournaments",
     "signOut": "Sign out",
     "signIn": "Sign in",
-    "help": "Help"
+    "help": "Help",
+    "menu": "Menu",
+    "language": "Language"
   },
   "common": {
     "areYouSure": "Are you sure?",
@@ -43,7 +45,29 @@
         "text": "Add co-organisers and referees who enter scores on their own phones."
       }
     },
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "titleStart": "Tournaments for every sport,",
+    "titleHighlight": "live.",
+    "sportsTitle": "Supported sports",
+    "featuresEyebrow": "Everything included",
+    "featuresTitle": "From the first draw to the final whistle",
+    "stepsTitle": "Ready in three steps",
+    "steps": {
+      "create": {
+        "title": "Create",
+        "text": "Pick a sport, add participants and choose a format: groups, knockout, Swiss or Americano."
+      },
+      "play": {
+        "title": "Play",
+        "text": "Enter scores on any phone. Standings and brackets update themselves."
+      },
+      "share": {
+        "title": "Share",
+        "text": "Send the link or show the QR code. Everyone follows along live, no app or account needed."
+      }
+    },
+    "ctaTitle": "Your next tournament starts here",
+    "ctaText": "Free to use. Set up in under a minute."
   },
   "sports": {
     "football": "Football",
@@ -121,13 +145,15 @@
     "signUp": "Create account",
     "signIn": "Sign in",
     "linkSent": "Check your inbox for the sign-in link.",
-    "confirmEmail": "Check your inbox to confirm your email address."
+    "confirmEmail": "Check your inbox to confirm your email address.",
+    "subtitle": "Organise tournaments and enter scores live."
   },
   "dashboard": {
     "title": "My tournaments",
     "new": "New tournament",
     "emptyTitle": "No tournaments yet",
-    "emptyText": "Create your first tournament; it takes less than a minute."
+    "emptyText": "Create your first tournament; it takes less than a minute.",
+    "eyebrow": "Organiser"
   },
   "create": {
     "title": "New tournament",
@@ -190,7 +216,9 @@
     "empty": "No stages yet. Add participants, then create the first stage.",
     "deleteConfirm": "Delete this stage and all its matches?",
     "needParticipants": "Add at least 2 participants first.",
-    "learnMore": "Learn more"
+    "learnMore": "Learn more",
+    "matches": "matches",
+    "roundsLabel": "rounds"
   },
   "stage": {
     "group": "Group {name}",
@@ -215,7 +243,8 @@
     "score": "Score",
     "diff": "+/-",
     "points": "Pts",
-    "pointsScored": "Points"
+    "pointsScored": "Points",
+    "form": "Form"
   },
   "bracket": {
     "final": "Final",
@@ -241,7 +270,8 @@
     "hint": "Anyone with this link sees live standings and results, no account needed.",
     "open": "Open live page",
     "screen": "Big screen",
-    "copied": "Link copied"
+    "copied": "Link copied",
+    "copy": "Copy"
   },
   "live": {
     "live": "Live",
@@ -254,7 +284,8 @@
   },
   "screen": {
     "upNext": "Up next",
-    "results": "Latest results"
+    "results": "Latest results",
+    "scan": "Scan to follow"
   },
   "notFound": {
     "text": "This page does not exist.",

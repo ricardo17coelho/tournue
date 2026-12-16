@@ -3,7 +3,9 @@
     "dashboard": "Os meus torneios",
     "signOut": "Sair",
     "signIn": "Entrar",
-    "help": "Ajuda"
+    "help": "Ajuda",
+    "menu": "Menu",
+    "language": "Idioma"
   },
   "common": {
     "areYouSure": "Tens a certeza?",
@@ -43,7 +45,29 @@
         "text": "Adiciona co-organizadores e árbitros que introduzem resultados no próprio telemóvel."
       }
     },
-    "howItWorks": "Como funciona"
+    "howItWorks": "Como funciona",
+    "titleStart": "Torneios para todos os desportos,",
+    "titleHighlight": "ao vivo.",
+    "sportsTitle": "Desportos suportados",
+    "featuresEyebrow": "Tudo incluído",
+    "featuresTitle": "Do sorteio ao apito final",
+    "stepsTitle": "Pronto em três passos",
+    "steps": {
+      "create": {
+        "title": "Criar",
+        "text": "Escolha o desporto, adicione participantes e o formato: grupos, eliminatórias, sistema suíço ou Americano."
+      },
+      "play": {
+        "title": "Jogar",
+        "text": "Introduza resultados em qualquer telemóvel. Classificações e quadros atualizam-se sozinhos."
+      },
+      "share": {
+        "title": "Partilhar",
+        "text": "Envie a ligação ou mostre o código QR. Todos acompanham ao vivo, sem app nem conta."
+      }
+    },
+    "ctaTitle": "O seu próximo torneio começa aqui",
+    "ctaText": "Gratuito. Pronto em menos de um minuto."
   },
   "sports": {
     "football": "Futebol",
@@ -121,13 +145,15 @@
     "signUp": "Criar conta",
     "signIn": "Entrar",
     "linkSent": "Vê a tua caixa de correio para o link de acesso.",
-    "confirmEmail": "Vê a tua caixa de correio para confirmar o email."
+    "confirmEmail": "Vê a tua caixa de correio para confirmar o email.",
+    "subtitle": "Organize torneios e registe resultados ao vivo."
   },
   "dashboard": {
     "title": "Os meus torneios",
     "new": "Novo torneio",
     "emptyTitle": "Ainda sem torneios",
-    "emptyText": "Cria o teu primeiro torneio; demora menos de um minuto."
+    "emptyText": "Cria o teu primeiro torneio; demora menos de um minuto.",
+    "eyebrow": "Organização"
   },
   "create": {
     "title": "Novo torneio",
@@ -190,7 +216,9 @@
     "empty": "Ainda sem fases. Adiciona participantes e cria a primeira fase.",
     "deleteConfirm": "Apagar esta fase e todos os seus jogos?",
     "needParticipants": "Adiciona pelo menos 2 participantes primeiro.",
-    "learnMore": "Saber mais"
+    "learnMore": "Saber mais",
+    "matches": "jogos",
+    "roundsLabel": "rondas"
   },
   "stage": {
     "group": "Grupo {name}",
@@ -215,7 +243,8 @@
     "score": "Golos",
     "diff": "+/-",
     "points": "Pts",
-    "pointsScored": "Pontos"
+    "pointsScored": "Pontos",
+    "form": "Forma"
   },
   "bracket": {
     "final": "Final",
@@ -241,7 +270,8 @@
     "hint": "Quem tiver este link vê classificações e resultados ao vivo, sem conta.",
     "open": "Abrir página ao vivo",
     "screen": "Ecrã grande",
-    "copied": "Link copiado"
+    "copied": "Link copiado",
+    "copy": "Copiar"
   },
   "live": {
     "live": "Ao vivo",
@@ -254,7 +284,8 @@
   },
   "screen": {
     "upNext": "A seguir",
-    "results": "Últimos resultados"
+    "results": "Últimos resultados",
+    "scan": "Leia para acompanhar"
   },
   "notFound": {
     "text": "Esta página não existe.",

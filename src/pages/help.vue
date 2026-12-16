@@ -1,17 +1,21 @@
 <template>
   <v-container max-width="1200">
     <header class="mb-6">
-      <h1 class="text-h3 font-weight-black mb-2">{{ help.title }}</h1>
-      <p class="text-h6 text-medium-emphasis font-weight-regular">{{ help.intro }}</p>
+      <div class="t-eyebrow text-label-small font-weight-bold text-uppercase text-primary mb-1">Tournue</div>
+      <h1 class="text-display-small font-display font-weight-bold mb-2">{{ help.title }}</h1>
+      <p class="text-title-large text-medium-emphasis font-weight-regular">{{ help.intro }}</p>
     </header>
 
     <v-text-field
       v-model="query"
-      class="mb-6"
+      class="mb-8 help-search"
       clearable
+      flat
       hide-details
       :label="help.searchLabel"
       :prepend-inner-icon="mdiMagnify"
+      rounded="lg"
+      variant="solo-filled"
     />
 
     <v-row>
@@ -25,8 +29,8 @@
           </v-expansion-panel>
         </v-expansion-panels>
 
-        <div v-else class="help-toc">
-          <div class="text-overline text-medium-emphasis">{{ help.contents }}</div>
+        <div v-else class="help-toc position-sticky overflow-y-auto">
+          <div class="t-eyebrow text-label-small font-weight-bold text-uppercase text-medium-emphasis mb-3">{{ help.contents }}</div>
           <HelpToc :chapters="help.chapters" :icons="icons" />
         </div>
       </v-col>
@@ -36,13 +40,13 @@
         <p v-if="visibleChapters.length === 0" class="text-medium-emphasis">{{ help.noResults }}</p>
 
         <section v-for="chapter in visibleChapters" :key="chapter.id" class="mb-10">
-          <h2 :id="`help-${chapter.id}`" class="help-anchor text-h4 font-weight-bold d-flex align-center ga-3 mb-4">
-            <v-icon color="primary" :icon="icons[chapter.icon] ?? mdiHelpCircleOutline" />
+          <h2 :id="`help-${chapter.id}`" class="help-anchor text-headline-large font-display font-weight-bold d-flex align-center ga-3 mb-5">
+            <v-avatar color="primary" rounded="lg" size="44" variant="tonal"><v-icon :icon="icons[chapter.icon] ?? mdiHelpCircleOutline" /></v-avatar>
             {{ chapter.title }}
           </h2>
 
           <article v-for="section in chapter.sections" :key="section.id" class="mb-8">
-            <h3 :id="section.id" class="help-anchor text-h6 font-weight-bold mb-3 d-flex align-center">
+            <h3 :id="section.id" class="help-anchor text-title-large font-weight-bold mb-3 d-flex align-center">
               {{ section.title }}
               <v-btn
                 class="ml-1 help-link"
@@ -118,7 +122,7 @@
 </script>
 
 <style scoped>
-  .help-toc { position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; }
+  .help-toc { top: 80px; max-height: calc(100vh - 100px); }
   .help-anchor { scroll-margin-top: 80px; }
   .help-link { opacity: 0; transition: opacity 0.15s; }
   .help-anchor:hover .help-link, .help-link:focus-visible { opacity: 1; }

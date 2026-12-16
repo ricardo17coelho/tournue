@@ -1,6 +1,5 @@
 <template>
   <section>
-    <!-- Knockout -->
     <BracketView
       v-if="view.isBracket"
       :clickable="editable"
@@ -11,34 +10,55 @@
 
     <template v-else>
       <v-row>
-        <v-col v-for="group in view.groups" :key="group.id ?? 'all'" cols="12" :md="view.groups.length > 1 ? 6 : 12">
-          <v-card variant="flat">
-            <v-card-title class="text-subtitle-1 font-weight-bold">
-              {{ view.groups.length > 1 ? t('stage.group', { name: group.name }) : t('stage.standings') }}
-            </v-card-title>
+        <v-col v-for="group in view.groups" :key="group.id ?? 'all'" cols="12" :xl="view.groups.length > 1 ? 6 : 12">
+          <div class="bg-surface border rounded-xl overflow-hidden">
+            <div class="d-flex align-center ga-3 px-4 pt-4 pb-1">
+              <v-avatar
+                v-if="view.groups.length > 1"
+                class="font-display font-weight-black"
+                color="primary"
+                rounded="lg"
+                size="32"
+              >{{ group.name }}</v-avatar>
+
+              <div class="text-title-medium font-weight-bold">
+                {{ view.groups.length > 1 ? t('stage.group', { name: group.name }) : t('stage.standings') }}
+              </div>
+            </div>
 
             <StandingsTable
               :highlight="qualifiers"
+              :matches="group.matches"
+              :medals="view.finished"
               :name-of="nameOf"
               :rows="group.standings"
               :variant="view.individual ? 'individual' : 'league'"
             />
-          </v-card>
+          </div>
         </v-col>
       </v-row>
 
-      <div v-for="round in view.rounds" :key="round" class="mt-6">
-        <div class="text-overline text-medium-emphasis">{{ t('stage.round', { n: round }) }}</div>
+      <div v-for="round in view.rounds" :key="round" class="mt-8">
+        <div class="d-flex align-center ga-3 mb-3">
+          <span class="t-eyebrow text-label-small font-weight-bold text-uppercase text-primary text-no-wrap">{{ t('stage.round', { n: round }) }}</span>
+          <v-divider />
+
+          <span class="text-body-small text-medium-emphasis tabular">
+            {{ view.matches.filter(x => x.round === round && x.status === 'finished').length }}/{{ view.matches.filter(x => x.round === round).length }}
+          </span>
+        </div>
 
         <v-row dense>
           <v-col
             v-for="m in view.matches.filter(x => x.round === round)"
             :key="m.id"
             cols="12"
-            lg="4"
+            lg="3"
+            md="4"
             sm="6"
           >
             <MatchCard
+              class="h-100"
               :clickable="editable"
               :label="groupLabel(m.group_id)"
               :location-name="locationName(m.location_id)"

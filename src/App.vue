@@ -1,5 +1,5 @@
 <template>
-  <v-app>
+  <v-app class="t-app">
     <AppBar v-if="!route.meta.bare" />
 
     <v-main>
@@ -36,7 +36,3 @@
   const toasts = useToasts()
   void useAuthStore().init()
 </script>
-
-<style>
-  .tabular { font-variant-numeric: tabular-nums; }
-</style>

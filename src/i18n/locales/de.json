@@ -3,7 +3,9 @@
     "dashboard": "Meine Turniere",
     "signOut": "Abmelden",
     "signIn": "Anmelden",
-    "help": "Hilfe"
+    "help": "Hilfe",
+    "menu": "Menü",
+    "language": "Sprache"
   },
   "common": {
     "areYouSure": "Bist du sicher?",
@@ -43,7 +45,29 @@
         "text": "Mitorganisatoren und Schiedsrichter tragen Resultate auf ihrem eigenen Handy ein."
       }
     },
-    "howItWorks": "So funktioniert es"
+    "howItWorks": "So funktioniert es",
+    "titleStart": "Turniere für jede Sportart,",
+    "titleHighlight": "live.",
+    "sportsTitle": "Unterstützte Sportarten",
+    "featuresEyebrow": "Alles inklusive",
+    "featuresTitle": "Von der Auslosung bis zum Schlusspfiff",
+    "stepsTitle": "In drei Schritten bereit",
+    "steps": {
+      "create": {
+        "title": "Erstellen",
+        "text": "Sportart wählen, Teilnehmende erfassen und Format bestimmen: Gruppen, K.-o., Schweizer System oder Americano."
+      },
+      "play": {
+        "title": "Spielen",
+        "text": "Resultate auf jedem Handy eingeben. Tabellen und Turnierbäume aktualisieren sich selbst."
+      },
+      "share": {
+        "title": "Teilen",
+        "text": "Link senden oder QR-Code zeigen. Alle verfolgen das Turnier live, ohne App und ohne Konto."
+      }
+    },
+    "ctaTitle": "Dein nächstes Turnier beginnt hier",
+    "ctaText": "Kostenlos. In weniger als einer Minute eingerichtet."
   },
   "sports": {
     "football": "Fussball",
@@ -121,13 +145,15 @@
     "signUp": "Konto erstellen",
     "signIn": "Anmelden",
     "linkSent": "Schau in dein Postfach für den Anmeldelink.",
-    "confirmEmail": "Schau in dein Postfach, um deine E-Mail-Adresse zu bestätigen."
+    "confirmEmail": "Schau in dein Postfach, um deine E-Mail-Adresse zu bestätigen.",
+    "subtitle": "Turniere organisieren und Resultate live erfassen."
   },
   "dashboard": {
     "title": "Meine Turniere",
     "new": "Neues Turnier",
     "emptyTitle": "Noch keine Turniere",
-    "emptyText": "Erstelle dein erstes Turnier – das dauert keine Minute."
+    "emptyText": "Erstelle dein erstes Turnier – das dauert keine Minute.",
+    "eyebrow": "Organisation"
   },
   "create": {
     "title": "Neues Turnier",
@@ -190,7 +216,9 @@
     "empty": "Noch keine Phasen. Füge Teilnehmende hinzu und erstelle dann die erste Phase.",
     "deleteConfirm": "Diese Phase mit allen Spielen löschen?",
     "needParticipants": "Füge zuerst mindestens 2 Teilnehmende hinzu.",
-    "learnMore": "Mehr erfahren"
+    "learnMore": "Mehr erfahren",
+    "matches": "Spiele",
+    "roundsLabel": "Runden"
   },
   "stage": {
     "group": "Gruppe {name}",
@@ -215,7 +243,8 @@
     "score": "Tore",
     "diff": "+/-",
     "points": "Pkt",
-    "pointsScored": "Punkte"
+    "pointsScored": "Punkte",
+    "form": "Form"
   },
   "bracket": {
     "final": "Final",
@@ -241,7 +270,8 @@
     "hint": "Alle mit diesem Link sehen Tabellen und Resultate live – ohne Konto.",
     "open": "Live-Seite öffnen",
     "screen": "Grossbildschirm",
-    "copied": "Link kopiert"
+    "copied": "Link kopiert",
+    "copy": "Kopieren"
   },
   "live": {
     "live": "Live",
@@ -254,7 +284,8 @@
   },
   "screen": {
     "upNext": "Als Nächstes",
-    "results": "Letzte Resultate"
+    "results": "Letzte Resultate",
+    "scan": "Scannen und mitverfolgen"
   },
   "notFound": {
     "text": "Diese Seite existiert nicht.",

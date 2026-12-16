@@ -1,7 +1,13 @@
 <template>
   <v-menu>
     <template #activator="{ props }">
-      <v-btn v-bind="props" :aria-label="t('theme.label')" :icon="icons[mode]" :title="t('theme.label')" />
+      <v-btn
+        v-bind="props"
+        :aria-label="t('theme.label')"
+        :icon="icons[mode]"
+        :title="t('theme.label')"
+        variant="text"
+      />
     </template>
 
     <v-list density="compact">

@@ -13,17 +13,17 @@
         <tr v-for="tb in KEYS" :key="tb">
           <td class="font-weight-medium text-no-wrap">{{ labels.tiebreakerNames[tb] }}</td>
           <td>{{ labels.tiebreakers[tb] }}</td>
-          <td class="text-caption">{{ SPORTS.filter(s => s.tiebreakers.includes(tb)).map(s => t(`sports.${s.key}`)).join(', ') }}</td>
+          <td class="text-body-small">{{ SPORTS.filter(s => s.tiebreakers.includes(tb)).map(s => t(`sports.${s.key}`)).join(', ') }}</td>
         </tr>
       </tbody>
     </v-table>
 
-    <div class="text-subtitle-2 mb-2">{{ labels.orderBySport }}</div>
+    <div class="text-title-small mb-2">{{ labels.orderBySport }}</div>
 
     <v-table density="compact">
       <tbody>
         <tr v-for="group in orders" :key="group.order">
-          <td class="text-caption" style="width: 40%">{{ group.sports }}</td>
+          <td class="text-body-small" style="width: 40%">{{ group.sports }}</td>
           <td>{{ group.order }}</td>
         </tr>
       </tbody>

@@ -1,7 +1,20 @@
 <template>
-  <v-container class="py-12" max-width="440">
-    <v-card :title="t('auth.title')">
-      <v-tabs v-model="tab" grow>
+  <v-container class="py-12 py-md-16" max-width="460">
+    <div class="text-center mb-6">
+      <AppLogo icon-only :size="56" />
+      <h1 class="text-headline-large font-display font-weight-bold mt-4">{{ t('auth.title') }}</h1>
+      <p class="text-body-large text-medium-emphasis mt-1">{{ t('auth.subtitle') }}</p>
+    </div>
+
+    <v-card border class="pa-2">
+      <v-tabs
+        v-model="tab"
+        class="t-tabs bg-surface border rounded-lg pa-1 mx-2 mt-2"
+        color="primary"
+        density="comfortable"
+        grow
+        hide-slider
+      >
         <v-tab value="magic">{{ t('auth.magicLink') }}</v-tab>
         <v-tab value="password">{{ t('auth.password') }}</v-tab>
       </v-tabs>
@@ -11,27 +24,39 @@
           <v-text-field
             v-model="email"
             autocomplete="email"
+            class="mt-2"
             :label="t('auth.email')"
+            :prepend-inner-icon="mdiEmailOutline"
             required
             type="email"
+            variant="outlined"
           />
 
           <template v-if="tab === 'password'">
-            <v-text-field v-if="signUp" v-model="displayName" autocomplete="nickname" :label="t('auth.displayName')" />
+            <v-text-field
+              v-if="signUp"
+              v-model="displayName"
+              autocomplete="nickname"
+              :label="t('auth.displayName')"
+              :prepend-inner-icon="mdiAccountOutline"
+              variant="outlined"
+            />
 
             <v-text-field
               v-model="password"
               :autocomplete="signUp ? 'new-password' : 'current-password'"
               :label="t('auth.passwordField')"
               minlength="8"
+              :prepend-inner-icon="mdiLockOutline"
               required
               type="password"
+              variant="outlined"
             />
 
             <v-checkbox v-model="signUp" density="compact" hide-details :label="t('auth.createAccount')" />
           </template>
 
-          <p v-else class="text-body-2 text-medium-emphasis mb-4">{{ t('auth.magicHint') }}</p>
+          <p v-else class="text-body-medium text-medium-emphasis mb-4">{{ t('auth.magicHint') }}</p>
 
           <v-alert
             v-if="message"
@@ -43,8 +68,10 @@
 
           <v-btn
             block
+            class="mt-2"
             color="primary"
             :loading="busy"
+            rounded="lg"
             size="large"
             type="submit"
             variant="flat"
@@ -58,9 +85,11 @@
 </template>
 
 <script setup lang="ts">
+  import { mdiAccountOutline, mdiEmailOutline, mdiLockOutline } from '@mdi/js'
   import { ref } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { useRoute, useRouter } from 'vue-router'
+  import AppLogo from '@/components/AppLogo.vue'
   import { useAuthStore } from '@/stores/auth'
 
   const { t } = useI18n()
