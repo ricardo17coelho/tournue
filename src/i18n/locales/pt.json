@@ -2,7 +2,8 @@
   "nav": {
     "dashboard": "Os meus torneios",
     "signOut": "Sair",
-    "signIn": "Entrar"
+    "signIn": "Entrar",
+    "help": "Ajuda"
   },
   "common": {
     "areYouSure": "Tens a certeza?",
@@ -41,7 +42,8 @@
         "title": "Organizem juntos",
         "text": "Adiciona co-organizadores e árbitros que introduzem resultados no próprio telemóvel."
       }
-    }
+    },
+    "howItWorks": "Como funciona"
   },
   "sports": {
     "football": "Futebol",
@@ -187,7 +189,8 @@
     "summary": "{done} de {matches} jogos disputados",
     "empty": "Ainda sem fases. Adiciona participantes e cria a primeira fase.",
     "deleteConfirm": "Apagar esta fase e todos os seus jogos?",
-    "needParticipants": "Adiciona pelo menos 2 participantes primeiro."
+    "needParticipants": "Adiciona pelo menos 2 participantes primeiro.",
+    "learnMore": "Saber mais"
   },
   "stage": {
     "group": "Grupo {name}",
@@ -256,5 +259,11 @@
   "notFound": {
     "text": "Esta página não existe.",
     "back": "Voltar ao início"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Escuro"
   }
 }

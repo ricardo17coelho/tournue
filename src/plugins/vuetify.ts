@@ -3,6 +3,7 @@ import { createVuetify } from 'vuetify'
 import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
 import { createVueI18nAdapter } from 'vuetify/locale/adapters/vue-i18n'
 import i18n from '@/i18n'
+import { savedThemeMode } from '@/lib/theme'
 
 import '@fontsource/roboto/400.css'
 import '@fontsource/roboto/500.css'
@@ -14,7 +15,7 @@ export default createVuetify({
   icons: { defaultSet: 'mdi', aliases, sets: { mdi } },
   locale: { adapter: createVueI18nAdapter({ i18n, useI18n }) },
   theme: {
-    defaultTheme: 'system',
+    defaultTheme: savedThemeMode(),
     themes: {
       light: {
         colors: {

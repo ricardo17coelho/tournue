@@ -4,7 +4,11 @@
       <v-card :title="t('stages.new')" variant="outlined">
         <v-card-text>
           <v-select v-model="format" :items="formatItems" :label="t('stages.format')" />
-          <p class="text-body-2 text-medium-emphasis mb-4">{{ t(`formats.${format}.description`) }}</p>
+
+          <p class="text-body-2 text-medium-emphasis mb-4">
+            {{ t(`formats.${format}.description`) }}
+            <router-link target="_blank" :to="`/help#${FORMAT_HELP[format]}`">{{ t('stages.learnMore') }}</router-link>
+          </p>
 
           <template v-if="format === 'round_robin'">
             <v-number-input v-model="groups" :label="t('stages.groups')" :max="Math.max(1, Math.floor(participantIds.length / 2))" :min="1" />
@@ -105,6 +109,14 @@
   const toasts = useToasts()
 
   const sport = computed(() => getSport(props.tournament.sport))
+  const FORMAT_HELP: Record<StageFormat, string> = {
+    round_robin: 'round-robin',
+    single_elimination: 'knockout',
+    double_elimination: 'double-elimination',
+    swiss: 'swiss',
+    americano: 'americano',
+    mexicano: 'mexicano',
+  }
   const IMPLEMENTED: Set<StageFormat> = new Set(['round_robin', 'single_elimination', 'swiss', 'americano', 'mexicano'])
   const formatItems = computed(() => sport.value.formats.map(f => ({
     value: f,

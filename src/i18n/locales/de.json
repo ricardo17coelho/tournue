@@ -2,7 +2,8 @@
   "nav": {
     "dashboard": "Meine Turniere",
     "signOut": "Abmelden",
-    "signIn": "Anmelden"
+    "signIn": "Anmelden",
+    "help": "Hilfe"
   },
   "common": {
     "areYouSure": "Bist du sicher?",
@@ -41,7 +42,8 @@
         "title": "Gemeinsam organisieren",
         "text": "Mitorganisatoren und Schiedsrichter tragen Resultate auf ihrem eigenen Handy ein."
       }
-    }
+    },
+    "howItWorks": "So funktioniert es"
   },
   "sports": {
     "football": "Fussball",
@@ -187,7 +189,8 @@
     "summary": "{done} von {matches} Spielen gespielt",
     "empty": "Noch keine Phasen. Füge Teilnehmende hinzu und erstelle dann die erste Phase.",
     "deleteConfirm": "Diese Phase mit allen Spielen löschen?",
-    "needParticipants": "Füge zuerst mindestens 2 Teilnehmende hinzu."
+    "needParticipants": "Füge zuerst mindestens 2 Teilnehmende hinzu.",
+    "learnMore": "Mehr erfahren"
   },
   "stage": {
     "group": "Gruppe {name}",
@@ -256,5 +259,11 @@
   "notFound": {
     "text": "Diese Seite existiert nicht.",
     "back": "Zur Startseite"
+  },
+  "theme": {
+    "label": "Design",
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel"
   }
 }

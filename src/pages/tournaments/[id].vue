@@ -46,7 +46,10 @@
         </v-tabs-window-item>
 
         <v-tabs-window-item v-for="v in views" :key="v.stage.id" :value="v.stage.id">
-          <p class="text-body-2 text-medium-emphasis mb-4">{{ t('manage.scoreHint') }}</p>
+          <p class="text-body-2 text-medium-emphasis mb-4">
+            {{ t('manage.scoreHint') }}
+            <router-link to="/help#scores">{{ t('nav.help') }}</router-link>
+          </p>
 
           <StageDisplay
             editable

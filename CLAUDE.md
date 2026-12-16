@@ -8,3 +8,4 @@
 - Never use the Supabase service-role key in the frontend.
 - UI strings go through vue-i18n; keep `en`, `de` (Swiss spelling: "ss", not "ß") and `pt` (European Portuguese) in sync.
 - Routes are file-based (`src/pages`); use `definePage({ meta: { requiresAuth: true } })` for organiser pages.
+- The in-app help (`src/help/{en,de,pt}.ts`, route `/help`) documents only what works today; anything else is a `soon` block. When a feature changes, update all three files in the same change (a spec enforces identical structure). Sports and tiebreaker tables are generated from `src/engine/sports.ts`.

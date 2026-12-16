@@ -8,6 +8,8 @@
     </v-app-bar-title>
 
     <template #append>
+      <v-btn :icon="mdiHelpCircleOutline" :title="t('nav.help')" to="/help" />
+      <ThemeSwitcher />
       <LanguageSwitcher />
 
       <template v-if="auth.isSignedIn">
@@ -27,10 +29,11 @@
 </template>
 
 <script setup lang="ts">
-  import { mdiLogout } from '@mdi/js'
+  import { mdiHelpCircleOutline, mdiLogout } from '@mdi/js'
   import { useI18n } from 'vue-i18n'
   import { useRouter } from 'vue-router'
   import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
+  import ThemeSwitcher from '@/components/ThemeSwitcher.vue'
   import { APP_NAME } from '@/lib/ui'
   import { useAuthStore } from '@/stores/auth'
 

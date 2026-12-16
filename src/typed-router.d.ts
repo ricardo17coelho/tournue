@@ -66,6 +66,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/help': RouteRecordInfo<
+      '/help',
+      '/help',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/t/[slug]/': RouteRecordInfo<
       '/t/[slug]/',
       '/t/:slug',
@@ -142,6 +149,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/dashboard.vue': {
       routes:
         | '/dashboard'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/help.vue': {
+      routes:
+        | '/help'
       views:
         | never
       pathParamNames:

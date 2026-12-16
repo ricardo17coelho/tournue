@@ -2,7 +2,8 @@
   "nav": {
     "dashboard": "My tournaments",
     "signOut": "Sign out",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "help": "Help"
   },
   "common": {
     "areYouSure": "Are you sure?",
@@ -41,7 +42,8 @@
         "title": "Organise together",
         "text": "Add co-organisers and referees who enter scores on their own phones."
       }
-    }
+    },
+    "howItWorks": "How it works"
   },
   "sports": {
     "football": "Football",
@@ -187,7 +189,8 @@
     "summary": "{done} of {matches} matches played",
     "empty": "No stages yet. Add participants, then create the first stage.",
     "deleteConfirm": "Delete this stage and all its matches?",
-    "needParticipants": "Add at least 2 participants first."
+    "needParticipants": "Add at least 2 participants first.",
+    "learnMore": "Learn more"
   },
   "stage": {
     "group": "Group {name}",
@@ -256,5 +259,11 @@
   "notFound": {
     "text": "This page does not exist.",
     "back": "Back to start"
+  },
+  "theme": {
+    "label": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
   }
 }

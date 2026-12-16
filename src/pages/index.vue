@@ -12,6 +12,7 @@
           </v-btn>
 
           <v-btn v-if="auth.isSignedIn" size="x-large" to="/dashboard" variant="tonal">{{ t('nav.dashboard') }}</v-btn>
+          <v-btn size="x-large" to="/help" variant="text">{{ t('home.howItWorks') }}</v-btn>
         </div>
       </v-col>
 
