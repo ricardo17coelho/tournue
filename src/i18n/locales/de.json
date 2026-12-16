@@ -265,5 +265,9 @@
     "system": "System",
     "light": "Hell",
     "dark": "Dunkel"
+  },
+  "update": {
+    "available": "Eine neue Version von Tournue ist verfügbar.",
+    "reload": "Neu laden"
   }
 }
