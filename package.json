@@ -16,7 +16,9 @@
     "test:run": "vitest run && node supabase/tests/db.test.mjs",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
-    "db:types": "supabase gen types typescript --local > src/lib/database.types.ts",
+    "db:types": "supabase gen types --lang=typescript > src/lib/database.types.ts",
+    "db:types:remote": "supabase gen types --lang=typescript --remote > src/lib/database.types.ts",
+    "db:push": "supabase db push --remote",
     "db:start": "supabase start",
     "db:reset": "supabase db reset",
     "test:db": "node supabase/tests/db.test.mjs"
