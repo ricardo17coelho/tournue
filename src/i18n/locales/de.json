@@ -1,0 +1,260 @@
+{
+  "nav": {
+    "dashboard": "Meine Turniere",
+    "signOut": "Abmelden",
+    "signIn": "Anmelden"
+  },
+  "common": {
+    "areYouSure": "Bist du sicher?",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "soon": "bald",
+    "required": "Pflichtfeld"
+  },
+  "home": {
+    "badge": "Live-Resultate",
+    "title": "Turniere für jede Sportart – live.",
+    "subtitle": "Turnier in wenigen Minuten erstellen, Resultate direkt vom Platz, Court oder der Konsole eintragen – alle sehen Tabellen und Turnierbaum in Echtzeit.",
+    "cta": "Turnier erstellen",
+    "features": {
+      "realtime": {
+        "title": "Echtzeit",
+        "text": "Jedes Resultat erscheint sofort auf allen Handys und Bildschirmen – ohne Neuladen."
+      },
+      "formats": {
+        "title": "Jedes Format",
+        "text": "Liga und Gruppen, K.-o., Schweizer System, Americano und Mexicano."
+      },
+      "sports": {
+        "title": "Jede Sportart",
+        "text": "Fussball, Padel, EA FC, Tennis, Schach, Darts … jeweils mit eigenen Wertungsregeln."
+      },
+      "share": {
+        "title": "Link teilen",
+        "text": "Spieler und Fans öffnen einen Link oder scannen einen QR-Code – ohne Konto."
+      },
+      "screen": {
+        "title": "Grossbildschirm",
+        "text": "Tabellen und nächste Spiele auf einem TV vor Ort anzeigen."
+      },
+      "team": {
+        "title": "Gemeinsam organisieren",
+        "text": "Mitorganisatoren und Schiedsrichter tragen Resultate auf ihrem eigenen Handy ein."
+      }
+    }
+  },
+  "sports": {
+    "football": "Fussball",
+    "futsal": "Futsal",
+    "football_esports": "Fussball-Videospiel (EA FC / eFootball)",
+    "padel": "Padel",
+    "tennis": "Tennis",
+    "table_tennis": "Tischtennis",
+    "badminton": "Badminton",
+    "volleyball": "Volleyball",
+    "basketball": "Basketball",
+    "handball": "Handball",
+    "floorball": "Unihockey",
+    "darts": "Darts",
+    "chess": "Schach",
+    "esports": "E-Sport",
+    "custom": "Andere"
+  },
+  "formats": {
+    "round_robin": {
+      "name": "Liga / Gruppen",
+      "description": "Jeder gegen jeden. In Gruppen (A, B, ...) aufteilen und eine oder mehrere Runden spielen."
+    },
+    "single_elimination": {
+      "name": "K.-o.-System",
+      "description": "Wer verliert, scheidet aus. Gesetzter Turnierbaum; Topgesetzte erhalten Freilose."
+    },
+    "double_elimination": {
+      "name": "Doppel-K.-o.",
+      "description": "Erst nach zwei Niederlagen ausgeschieden: Gewinner- und Verliererrunde."
+    },
+    "swiss": {
+      "name": "Schweizer System",
+      "description": "Feste Anzahl Runden; Paarungen nach ähnlichem Punktestand, nie zweimal dieselbe."
+    },
+    "americano": {
+      "name": "Americano",
+      "description": "Einzelwertung, Partner wechseln jede Runde, sodass jeder mit jedem spielt. Braucht 4, 8, 12, ... Spieler."
+    },
+    "mexicano": {
+      "name": "Mexicano",
+      "description": "Wie Americano, aber jede Runde wird nach Rangliste ausgelost (1+4 gegen 2+3) – für knappe Spiele."
+    }
+  },
+  "status": {
+    "draft": "Entwurf",
+    "registration": "Anmeldung",
+    "live": "Live",
+    "finished": "Beendet",
+    "archived": "Archiviert"
+  },
+  "mode": {
+    "physical": "Vor Ort",
+    "online": "Online",
+    "hybrid": "Hybrid"
+  },
+  "visibility": {
+    "public": "Öffentlich",
+    "unlisted": "Nur mit Link",
+    "private": "Privat",
+    "publicHint": "Alle können es finden und ansehen.",
+    "unlistedHint": "Alle mit dem Link können es ansehen.",
+    "privateHint": "Nur Organisatoren sehen es."
+  },
+  "auth": {
+    "title": "Bei Tournue anmelden",
+    "magicLink": "E-Mail-Link",
+    "password": "Passwort",
+    "email": "E-Mail",
+    "displayName": "Name",
+    "passwordField": "Passwort",
+    "createAccount": "Neues Konto erstellen",
+    "magicHint": "Wir senden dir einen Link, mit dem du dich ohne Passwort anmeldest.",
+    "sendLink": "Link senden",
+    "signUp": "Konto erstellen",
+    "signIn": "Anmelden",
+    "linkSent": "Schau in dein Postfach für den Anmeldelink.",
+    "confirmEmail": "Schau in dein Postfach, um deine E-Mail-Adresse zu bestätigen."
+  },
+  "dashboard": {
+    "title": "Meine Turniere",
+    "new": "Neues Turnier",
+    "emptyTitle": "Noch keine Turniere",
+    "emptyText": "Erstelle dein erstes Turnier – das dauert keine Minute."
+  },
+  "create": {
+    "title": "Neues Turnier",
+    "sport": "Sportart oder Spiel",
+    "details": "Details",
+    "name": "Turniername",
+    "mode": "Wo wird gespielt?",
+    "visibility": "Wer darf es sehen?",
+    "startsAt": "Beginn",
+    "platform": "Plattform (z. B. PS5, Discord)",
+    "location": "Ort",
+    "description": "Beschreibung",
+    "rules": "Wertung",
+    "rulesHint": "Die Standardwerte kommen von der Sportart; passe sie an, falls dein Turnier andere Regeln hat.",
+    "pointsWin": "Punkte für Sieg",
+    "pointsDraw": "Punkte für Unentschieden",
+    "pointsLoss": "Punkte für Niederlage",
+    "bestOf": "Best of (Sätze)",
+    "submit": "Turnier erstellen"
+  },
+  "manage": {
+    "participants": "Teilnehmende",
+    "stages": "Spielplan",
+    "share": "Teilen",
+    "scoreHint": "Tippe auf ein Spiel, um das Resultat einzutragen. Alle Zuschauenden sehen es sofort.",
+    "danger": "Gefahrenzone",
+    "deleteTournament": "Turnier löschen",
+    "deleteConfirm": "Dieses Turnier mit allen Spielen löschen? Das kann nicht rückgängig gemacht werden.",
+    "notReady": "Die Gegner dieses Spiels stehen noch nicht fest."
+  },
+  "participants": {
+    "add": "Teilnehmende hinzufügen",
+    "kind": "Art",
+    "names": "Namen",
+    "bulkHint": "Einer pro Zeile (oder mit Komma getrennt). Reihenfolge = Setzliste.",
+    "addButton": "Hinzufügen",
+    "title": "Teilnehmende ({n})",
+    "shuffle": "Setzliste mischen",
+    "empty": "Noch keine Teilnehmenden.",
+    "kinds": {
+      "player": "Spieler/in",
+      "pair": "Paar",
+      "team": "Team"
+    }
+  },
+  "stages": {
+    "new": "Neue Phase",
+    "format": "Format",
+    "groups": "Anzahl Gruppen",
+    "legs": "Durchgänge (wie oft sich alle treffen)",
+    "qualifiers": "Qualifizierte pro Gruppe",
+    "qualifiersHint": "In der Tabelle hervorgehoben",
+    "thirdPlace": "Spiel um Platz 3",
+    "rounds": "Anzahl Runden",
+    "preview": "{matches} Spiele in {rounds} Runden",
+    "create": "Phase erstellen",
+    "created": "Phase erstellt",
+    "nextRound": "Nächste Runde auslosen",
+    "summary": "{done} von {matches} Spielen gespielt",
+    "empty": "Noch keine Phasen. Füge Teilnehmende hinzu und erstelle dann die erste Phase.",
+    "deleteConfirm": "Diese Phase mit allen Spielen löschen?",
+    "needParticipants": "Füge zuerst mindestens 2 Teilnehmende hinzu."
+  },
+  "stage": {
+    "group": "Gruppe {name}",
+    "standings": "Tabelle",
+    "round": "Runde {n}"
+  },
+  "match": {
+    "status": {
+      "live": "LIVE",
+      "finished": "Ende"
+    },
+    "tbd": "Offen",
+    "bye": "Freilos"
+  },
+  "standings": {
+    "name": "Name",
+    "played": "Sp",
+    "playedLong": "Spiele",
+    "won": "S",
+    "drawn": "U",
+    "lost": "N",
+    "score": "Tore",
+    "diff": "+/-",
+    "points": "Pkt",
+    "pointsScored": "Punkte"
+  },
+  "bracket": {
+    "final": "Final",
+    "semi": "Halbfinal",
+    "quarter": "Viertelfinal",
+    "round": "Runde {n}",
+    "thirdPlace": "Platz 3"
+  },
+  "score": {
+    "title": "Resultat eintragen",
+    "winner": "{name} gewinnt",
+    "set": "Satz {n}",
+    "addSet": "Satz hinzufügen",
+    "removeSet": "Satz entfernen",
+    "draw": "Unentschieden",
+    "incomplete": "Das ist noch kein vollständiges Resultat. Du kannst es als Live-Stand speichern.",
+    "reset": "Zurücksetzen",
+    "saveLive": "Als Live speichern",
+    "saveFinal": "Endresultat"
+  },
+  "share": {
+    "title": "Mit Spielern und Fans teilen",
+    "hint": "Alle mit diesem Link sehen Tabellen und Resultate live – ohne Konto.",
+    "open": "Live-Seite öffnen",
+    "screen": "Grossbildschirm",
+    "copied": "Link kopiert"
+  },
+  "live": {
+    "live": "Live",
+    "connecting": "Verbinde…",
+    "watching": "{n} schaut zu | {n} schauen zu",
+    "notFound": "Dieses Turnier existiert nicht oder ist privat.",
+    "now": "Jetzt live",
+    "noSchedule": "Noch kein Spielplan",
+    "noScheduleText": "Die Organisatoren haben die Spiele noch nicht erstellt. Diese Seite aktualisiert sich automatisch."
+  },
+  "screen": {
+    "upNext": "Als Nächstes",
+    "results": "Letzte Resultate"
+  },
+  "notFound": {
+    "text": "Diese Seite existiert nicht.",
+    "back": "Zur Startseite"
+  }
+}

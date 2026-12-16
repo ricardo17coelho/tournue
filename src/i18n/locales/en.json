@@ -1,0 +1,260 @@
+{
+  "nav": {
+    "dashboard": "My tournaments",
+    "signOut": "Sign out",
+    "signIn": "Sign in"
+  },
+  "common": {
+    "areYouSure": "Are you sure?",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "soon": "soon",
+    "required": "Required"
+  },
+  "home": {
+    "badge": "Live results",
+    "title": "Tournaments for every sport, live.",
+    "subtitle": "Create a tournament in minutes, enter scores from the pitch, court or console, and everyone follows standings and brackets in real time.",
+    "cta": "Create a tournament",
+    "features": {
+      "realtime": {
+        "title": "Real-time",
+        "text": "Every score appears instantly on every phone and screen, no refresh needed."
+      },
+      "formats": {
+        "title": "Any format",
+        "text": "Leagues and groups, knockouts, Swiss, Americano and Mexicano."
+      },
+      "sports": {
+        "title": "Any sport",
+        "text": "Football, padel, EA FC, tennis, chess, darts... each with its own scoring rules."
+      },
+      "share": {
+        "title": "Share a link",
+        "text": "Players and fans open a link or scan a QR code, no account needed."
+      },
+      "screen": {
+        "title": "Big screen mode",
+        "text": "Show standings and upcoming matches on a TV at the venue."
+      },
+      "team": {
+        "title": "Organise together",
+        "text": "Add co-organisers and referees who enter scores on their own phones."
+      }
+    }
+  },
+  "sports": {
+    "football": "Football",
+    "futsal": "Futsal",
+    "football_esports": "Football video game (EA FC / eFootball)",
+    "padel": "Padel",
+    "tennis": "Tennis",
+    "table_tennis": "Table tennis",
+    "badminton": "Badminton",
+    "volleyball": "Volleyball",
+    "basketball": "Basketball",
+    "handball": "Handball",
+    "floorball": "Floorball",
+    "darts": "Darts",
+    "chess": "Chess",
+    "esports": "Esports",
+    "custom": "Other"
+  },
+  "formats": {
+    "round_robin": {
+      "name": "League / groups",
+      "description": "Everyone plays everyone. Split into groups (A, B, ...) and play one or more legs."
+    },
+    "single_elimination": {
+      "name": "Knockout",
+      "description": "Lose once and you are out. Seeded bracket; top seeds get byes."
+    },
+    "double_elimination": {
+      "name": "Double elimination",
+      "description": "Lose twice and you are out: winners and losers bracket."
+    },
+    "swiss": {
+      "name": "Swiss system",
+      "description": "Fixed number of rounds; each round pairs players with a similar score, never twice."
+    },
+    "americano": {
+      "name": "Americano",
+      "description": "Individual ranking, partners rotate every round so everyone plays with everyone. Needs 4, 8, 12, ... players."
+    },
+    "mexicano": {
+      "name": "Mexicano",
+      "description": "Like Americano, but each round is drawn from the ranking (1+4 vs 2+3), so matches stay close."
+    }
+  },
+  "status": {
+    "draft": "Draft",
+    "registration": "Registration",
+    "live": "Live",
+    "finished": "Finished",
+    "archived": "Archived"
+  },
+  "mode": {
+    "physical": "On site",
+    "online": "Online",
+    "hybrid": "Hybrid"
+  },
+  "visibility": {
+    "public": "Public",
+    "unlisted": "Link only",
+    "private": "Private",
+    "publicHint": "Anyone can find and view it.",
+    "unlistedHint": "Anyone with the link can view it.",
+    "privateHint": "Only organisers can see it."
+  },
+  "auth": {
+    "title": "Sign in to Tournue",
+    "magicLink": "Email link",
+    "password": "Password",
+    "email": "Email",
+    "displayName": "Name",
+    "passwordField": "Password",
+    "createAccount": "Create a new account",
+    "magicHint": "We'll email you a link that signs you in, no password needed.",
+    "sendLink": "Send link",
+    "signUp": "Create account",
+    "signIn": "Sign in",
+    "linkSent": "Check your inbox for the sign-in link.",
+    "confirmEmail": "Check your inbox to confirm your email address."
+  },
+  "dashboard": {
+    "title": "My tournaments",
+    "new": "New tournament",
+    "emptyTitle": "No tournaments yet",
+    "emptyText": "Create your first tournament; it takes less than a minute."
+  },
+  "create": {
+    "title": "New tournament",
+    "sport": "Sport or game",
+    "details": "Details",
+    "name": "Tournament name",
+    "mode": "Where is it played?",
+    "visibility": "Who can see it?",
+    "startsAt": "Starts",
+    "platform": "Platform (e.g. PS5, Discord)",
+    "location": "Venue",
+    "description": "Description",
+    "rules": "Scoring",
+    "rulesHint": "Defaults come from the sport; adjust them if your tournament uses different rules.",
+    "pointsWin": "Points for a win",
+    "pointsDraw": "Points for a draw",
+    "pointsLoss": "Points for a loss",
+    "bestOf": "Best of (sets)",
+    "submit": "Create tournament"
+  },
+  "manage": {
+    "participants": "Participants",
+    "stages": "Schedule",
+    "share": "Share",
+    "scoreHint": "Tap a match to enter or update its score. Everyone watching sees it instantly.",
+    "danger": "Danger zone",
+    "deleteTournament": "Delete tournament",
+    "deleteConfirm": "Delete this tournament and all its matches? This cannot be undone.",
+    "notReady": "Both sides of this match are not known yet."
+  },
+  "participants": {
+    "add": "Add participants",
+    "kind": "Type",
+    "names": "Names",
+    "bulkHint": "One per line (or comma separated). Order = seeding.",
+    "addButton": "Add",
+    "title": "Participants ({n})",
+    "shuffle": "Shuffle seeding",
+    "empty": "No participants yet.",
+    "kinds": {
+      "player": "Player",
+      "pair": "Pair",
+      "team": "Team"
+    }
+  },
+  "stages": {
+    "new": "New stage",
+    "format": "Format",
+    "groups": "Number of groups",
+    "legs": "Legs (times everyone meets)",
+    "qualifiers": "Qualifiers per group",
+    "qualifiersHint": "Highlighted in the standings",
+    "thirdPlace": "Play-off for 3rd place",
+    "rounds": "Number of rounds",
+    "preview": "{matches} matches in {rounds} rounds",
+    "create": "Create stage",
+    "created": "Stage created",
+    "nextRound": "Draw next round",
+    "summary": "{done} of {matches} matches played",
+    "empty": "No stages yet. Add participants, then create the first stage.",
+    "deleteConfirm": "Delete this stage and all its matches?",
+    "needParticipants": "Add at least 2 participants first."
+  },
+  "stage": {
+    "group": "Group {name}",
+    "standings": "Standings",
+    "round": "Round {n}"
+  },
+  "match": {
+    "status": {
+      "live": "LIVE",
+      "finished": "FT"
+    },
+    "tbd": "TBD",
+    "bye": "Bye"
+  },
+  "standings": {
+    "name": "Name",
+    "played": "P",
+    "playedLong": "Played",
+    "won": "W",
+    "drawn": "D",
+    "lost": "L",
+    "score": "Score",
+    "diff": "+/-",
+    "points": "Pts",
+    "pointsScored": "Points"
+  },
+  "bracket": {
+    "final": "Final",
+    "semi": "Semi-finals",
+    "quarter": "Quarter-finals",
+    "round": "Round {n}",
+    "thirdPlace": "3rd place"
+  },
+  "score": {
+    "title": "Enter score",
+    "winner": "{name} wins",
+    "set": "Set {n}",
+    "addSet": "Add set",
+    "removeSet": "Remove set",
+    "draw": "Draw",
+    "incomplete": "This is not a complete result yet. You can still save it as live.",
+    "reset": "Reset",
+    "saveLive": "Save as live",
+    "saveFinal": "Final result"
+  },
+  "share": {
+    "title": "Share with players and fans",
+    "hint": "Anyone with this link sees live standings and results, no account needed.",
+    "open": "Open live page",
+    "screen": "Big screen",
+    "copied": "Link copied"
+  },
+  "live": {
+    "live": "Live",
+    "connecting": "Connecting…",
+    "watching": "{n} watching | {n} watching",
+    "notFound": "This tournament does not exist or is private.",
+    "now": "Live now",
+    "noSchedule": "No schedule yet",
+    "noScheduleText": "The organisers have not created the matches yet. This page updates automatically."
+  },
+  "screen": {
+    "upNext": "Up next",
+    "results": "Latest results"
+  },
+  "notFound": {
+    "text": "This page does not exist.",
+    "back": "Back to start"
+  }
+}
