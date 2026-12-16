@@ -25,10 +25,10 @@ cp .env.example .env.local
 ```sh
 pnpm db:start        # prints the API URL and publishable (anon) key → put them in .env.local
 pnpm db:reset        # applies supabase/migrations
-pnpm dev             # http://localhost:5173
+pnpm dev             # http://localhost:3000
 ```
 
-**Option B: Supabase cloud:** create a project, run `pnpm exec supabase login`, `pnpm exec supabase link --project-ref <ref>` and `pnpm db:push`, and put the project URL and *publishable* key in `.env.local`. In *Auth → URL configuration* add `http://localhost:5173/auth/callback` (and your production URL) to the redirect URLs.
+**Option B: Supabase cloud:** create a project, run `pnpm exec supabase login`, `pnpm exec supabase link --project-ref <ref>` and `pnpm db:push`, and put the project URL and *publishable* key in `.env.local`. In *Auth → URL configuration* add `http://localhost:3000/auth/callback` (and your production URL) to the redirect URLs.
 
 > Only the publishable key ever goes to the browser. The service-role/secret key must never be in a `VITE_` variable; all authorisation is enforced by RLS.
 
