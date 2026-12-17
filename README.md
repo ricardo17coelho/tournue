@@ -106,13 +106,17 @@ Football, futsal, football video games (EA FC / eFootball), padel, tennis, table
 
 Tiebreakers: points, head-to-head (mini-table), difference, scored, wins, Buchholz.
 
+## Player registration
+
+Organisers choose who can join (closed, invite codes or open link), what one entry is (player, pair or team with min/max size), a maximum number of entries, approval and "accounts required". Players join at `/t/<slug>/join` with their own account; for pairs and teams the first player creates the team and teammates join with the team link. All rules are enforced in Postgres by security-definer functions (`join_tournament`, `create_team`, `join_team`, `leave_entry`, ...) that raise stable error keys translated in the client; see `supabase/migrations/20261217120000_registration.sql`.
+
 ## Roadmap
 
 1. **Groups → knockout**: create a knockout stage from the qualifiers of a group stage (1A vs 2B, ...).
 2. **Double elimination** generator.
 3. **Scheduler**: assign courts and kick-off times automatically from `locations` and match duration.
 4. **Invite staff** by email (needs an RPC / Edge Function to resolve users).
-5. **Self-registration and check-in** (uses the `registration` status and `checked_in`).
+5. **Check-in** on match day (uses `checked_in`); email invitations and Google / Apple sign-in for players.
 6. **Online tournaments**: players report their own scores, the opponent confirms.
 7. Swiss: award bye points and track who had a bye.
 8. Public tournament directory; organiser branding (logo, colours, sponsors on the big screen).

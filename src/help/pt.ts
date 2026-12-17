@@ -46,7 +46,7 @@ const pt: HelpContent = {
             { type: 'p', text: 'Crias o torneio, adicionas os participantes e geras os jogos. Durante o evento introduzes os resultados e **todos os que acompanham o torneio veem cada resultado de imediato**, no telemóvel ou num ecrã grande no local. Ninguém precisa de recarregar a página.' },
             { type: 'list', items: [
               '**Organizadores** precisam de uma conta.',
-              '**Jogadores e adeptos** não precisam de nada: abrem um link ou leem um código QR.',
+              '**Jogadores** só precisam de conta se a organização os deixar inscrever-se sozinhos (vê *Jogadores e inscrições*). **Adeptos** não precisam de nada: abrem um link ou leem um código QR.',
               'Funciona em telemóveis, tablets e computadores, em inglês, alemão e português, em modo claro ou escuro.',
             ] },
           ],
@@ -58,7 +58,7 @@ const pt: HelpContent = {
             { type: 'steps', items: [
               '**Entra** (canto superior direito). Com link por email ou palavra-passe.',
               '**Cria um torneio**: escolhe o desporto, dá-lhe um nome, indica onde se joga e quem o pode ver.',
-              '**Adiciona participantes** no separador *Participantes*: cola os nomes, um por linha.',
+              '**Adiciona participantes** no separador *Participantes*: cola os nomes, um por linha. Ou deixa os jogadores inscreverem-se sozinhos no separador *Inscrições*.',
               '**Cria uma fase** no separador *Calendário*: escolhe um formato (liga, eliminatória, Americano, ...) e carrega em *Criar fase*. Todos os jogos são gerados.',
               '**Partilha e joga**: envia o link ou mostra o código QR do separador *Partilhar* e depois toca nos jogos para introduzir resultados.',
             ] },
@@ -74,7 +74,7 @@ const pt: HelpContent = {
               '**Link por email**: introduz o teu email e carrega em *Enviar link*. Abre o email e clica no link; entras sem palavra-passe.',
               '**Palavra-passe**: introduz email e palavra-passe. Para criar uma conta assim, marca *Criar uma conta nova* e, se quiseres, o teu nome. Pode ser preciso confirmar o email primeiro.',
             ] },
-            { type: 'p', text: 'Depois de entrares, *Os meus torneios* mostra todos os torneios que organizas.' },
+            { type: 'p', text: 'Depois de entrares, *Os meus torneios* mostra todos os torneios que organizas e, em *Onde jogo*, aqueles em que te inscreveste como jogador.' },
             { type: 'tip', text: 'Não recebeste o email? Vê a pasta de spam e espera um minuto. Os emails de acesso são limitados por hora, por isso evita pedir muitos links seguidos.' },
           ],
         },
@@ -109,7 +109,7 @@ const pt: HelpContent = {
             { type: 'table', head: ['Opção', 'Quem vê o torneio'], rows: [
               ['Público', 'Qualquer pessoa com o link. Também vai aparecer num diretório público de torneios (em breve); até lá funciona como *Só com link*.'],
               ['Só com link', 'Quem tiver o link ou ler o código QR. Não aparece em nenhuma lista. (Por omissão)'],
-              ['Privado', 'Só os organizadores. O link público mostra *Este torneio não existe ou é privado*.'],
+              ['Privado', 'Só os organizadores e os jogadores inscritos. Todos os outros veem *Este torneio não existe ou é privado*. Com um link de convite válido continua a ser possível inscrever-se.'],
             ] },
             { type: 'p', text: 'Só os organizadores podem alterar alguma coisa, seja qual for a visibilidade.' },
           ],
@@ -128,6 +128,7 @@ const pt: HelpContent = {
             { type: 'p', text: 'A ordem é importante: decide os grupos (sorteio em serpentina), quem fica isento numa eliminatória, a primeira ronda do sistema suíço e a primeira ronda do Mexicano.' },
             { type: 'tip', text: 'Para duplas e equipas, escreve o nome da dupla ou equipa, ex. "Ana & Rui" ou "FC Exemplo".' },
             { type: 'warn', text: 'Uma fase usa os participantes e a ordem **do momento em que é criada**. Participantes adicionados ou reordenados depois não entram automaticamente; apaga e volta a criar a fase se for preciso (isso apaga também os resultados dela).' },
+            { type: 'p', text: 'Os jogadores também se podem **inscrever sozinhos** com a própria conta (vê *Jogadores e inscrições*). As inscrições deles mostram os nomes dos jogadores, e as que esperam pela tua aprovação aparecem acima da lista. Com *Conta obrigatória* ligado, não podes adicionar nomes à mão.' },
           ],
         },
         {
@@ -136,7 +137,7 @@ const pt: HelpContent = {
           blocks: [
             { type: 'p', text: 'Uma **fase** é uma parte do torneio com um formato: uma fase de grupos, uma eliminatória, um Americano, ... No separador *Calendário*, escolhe o **formato**, define as opções, vê a pré-visualização (ex. *45 jogos em 9 rondas*) e carrega em **Criar fase**. Todos os jogos são criados de uma vez (no sistema suíço e no Mexicano: a primeira ronda).' },
             { type: 'p', text: 'Cada fase tem o seu separador ao lado de *Calendário*, onde introduzes os resultados. A lista à direita mostra quantos jogos já foram disputados. O caixote do lixo apaga uma fase com todos os jogos e resultados (é pedida confirmação).' },
-            { type: 'p', text: 'Podes criar várias fases num torneio. Cada fase nova usa **todos os participantes** pela ordem atual.' },
+            { type: 'p', text: 'Podes criar várias fases num torneio. Cada fase nova usa **todas as inscrições prontas** pela ordem atual: inscrições em espera e equipas sem jogadores suficientes ficam de fora (o separador *Calendário* diz-te quantas).' },
             { type: 'soon', text: 'Criar uma eliminatória a partir dos apurados de uma fase de grupos (ex. 1.º do grupo A contra 2.º do grupo B) chega em breve.' },
           ],
         },
@@ -167,7 +168,7 @@ const pt: HelpContent = {
           id: 'status',
           title: 'Estado do torneio',
           blocks: [
-            { type: 'p', text: 'No topo da página de organização defines o estado: **Rascunho**, **Inscrições**, **Ao vivo** ou **Terminado**. É uma etiqueta para ti e aparece em *Os meus torneios* (os torneios ao vivo ficam destacados). Não bloqueia nada: podes sempre editar e introduzir resultados.' },
+            { type: 'p', text: 'No topo da página de organização defines o estado: **Rascunho**, **Inscrições**, **Ao vivo** ou **Terminado**. Aparece em *Os meus torneios* (os torneios ao vivo ficam em destaque). Os jogadores só se podem inscrever enquanto o estado for **Inscrições**, e só podem editar ou sair antes de o torneio estar **Ao vivo**. Fora isso, o estado não bloqueia nada: podes sempre editar e introduzir resultados.' },
           ],
         },
         {
@@ -188,6 +189,109 @@ const pt: HelpContent = {
           title: 'Apagar um torneio',
           blocks: [
             { type: 'p', text: 'Abre o torneio, vai a **Partilhar → Zona de perigo → Apagar torneio** e confirma. O torneio, os participantes, as fases e todos os resultados são apagados para sempre e o link público deixa de funcionar. Só o dono o pode fazer.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'registration',
+      title: 'Jogadores e inscrições',
+      icon: 'account',
+      sections: [
+        {
+          id: 'self-registration',
+          title: 'Os jogadores inscrevem-se sozinhos',
+          blocks: [
+            { type: 'p', text: 'Em vez de escreveres todos os nomes, podes deixar os jogadores **inscreverem-se com a própria conta**. Abrem um link de inscrição, entram ou criam uma conta gratuita e ficam no torneio. Tu decides quem se pode inscrever, se aprovas cada inscrição e quantas vagas há.' },
+            { type: 'table', head: ['Quem se pode inscrever?', 'O que significa'], rows: [
+              ['Fechadas', 'Só tu adicionas participantes, pelo nome. (Por omissão)'],
+              ['Só por convite', 'Os jogadores precisam de um link ou código de convite teu.'],
+              ['Abertas', 'Qualquer pessoa com o link se pode inscrever.'],
+            ] },
+            { type: 'p', text: '**Uma inscrição é** um jogador, uma dupla ou uma equipa, conforme o desporto. Os jogadores individuais inscrevem-se sozinhos. Nas duplas e equipas, o primeiro jogador cria a equipa e convida os outros, que entram cada um com a própria conta (vê *Equipas e duplas*).' },
+            { type: 'tip', text: 'Podes misturar as duas formas: adicionar alguns nomes à mão e deixar outros inscreverem-se sozinhos, a não ser que ligues *Conta obrigatória*.' },
+          ],
+        },
+        {
+          id: 'registration-setup',
+          title: 'Configurar as inscrições',
+          blocks: [
+            { type: 'steps', items: [
+              'Abre o teu torneio e vai ao separador **Inscrições**.',
+              'Em **Quem se pode inscrever?** escolhe *Só por convite* ou *Abertas*.',
+              'Confirma **Uma inscrição é** (jogador, dupla ou equipa). Para equipas, define o mínimo e o máximo de jogadores por equipa.',
+              'Opcional: define **Máx. de inscrições** e liga **Aprovar cada inscrição**, **Conta obrigatória** ou **Mostrar equipas com vagas**.',
+              'Carrega em **Abrir inscrições**. O estado do torneio passa a *Inscrições*; a partir daí os jogadores podem inscrever-se.',
+              'Partilha o link de inscrição ou os códigos de convite (vê a secção seguinte). Quando estiverem todos, carrega em **Fechar inscrições** ou muda o estado para *Ao vivo*.',
+            ] },
+            { type: 'warn', text: 'Depois de haver jogadores inscritos, o tipo de inscrição (jogador, dupla ou equipa) já não pode mudar.' },
+          ],
+        },
+        {
+          id: 'invites',
+          title: 'Links de inscrição e códigos de convite',
+          blocks: [
+            { type: 'p', text: 'Com inscrições **Abertas** há um link de inscrição com código QR no separador *Inscrições*. Quem o tiver pode inscrever-se.' },
+            { type: 'p', text: 'Com **Só por convite**, cria **códigos de convite** com *Novo convite*. Cada código tem o seu link e código QR; os jogadores também podem escrever o código na página de inscrição. O código ativo mais recente aparece com um código QR grande.' },
+            { type: 'list', items: [
+              '**Máx. de utilizações**: o código deixa de funcionar depois de tantos jogadores se inscreverem com ele.',
+              '**Expira**: nunca, ou ao fim de 1, 7 ou 30 dias.',
+              '**Desativa** um código quando quiseres (e volta a ativá-lo) ou apaga-o. Quem já se inscreveu continua inscrito.',
+            ] },
+            { type: 'tip', text: 'Com inscrições abertas, o ecrã grande mostra *Lê para te inscreveres* em vez do código QR da página ao vivo. Os códigos de convite nunca aparecem no ecrã grande.' },
+          ],
+        },
+        {
+          id: 'joining',
+          title: 'Inscrever-se como jogador',
+          blocks: [
+            { type: 'steps', items: [
+              'Abre o link de inscrição ou lê o código QR.',
+              'Ainda não entraste? Carrega em **Criar conta** ou **Já tenho conta**. Depois de entrares (também pelo link do email) voltas automaticamente à mesma página.',
+              'Se for pedido, introduz o **código de convite**.',
+              'Confirma o teu nome (em torneios online também a gamertag e a plataforma) e carrega em **Inscrever-me**. Em duplas e equipas: cria uma equipa ou entra numa.',
+              'Pronto. A página mostra agora a tua inscrição e atualiza-se em direto, por exemplo assim que a organização te aceitar.',
+            ] },
+            { type: 'table', head: ['Vês', 'O que significa'], rows: [
+              ['Estás inscrito!', 'A tua inscrição está feita e vais entrar no calendário.'],
+              ['À espera da organização', 'A organização aprova cada inscrição e ainda não decidiu.'],
+              ['A tua equipa precisa de mais jogadores', 'A tua equipa ainda não tem jogadores suficientes. Envia o link da equipa aos teus colegas.'],
+              ['A tua inscrição foi rejeitada', 'A organização não aceitou a inscrição. Não te podes voltar a inscrever neste torneio.'],
+            ] },
+            { type: 'p', text: 'Enquanto o torneio não começar, podes **editar** o teu nome (ou o nome da equipa) e **sair**. Quando estiver *Ao vivo*, a inscrição fica fixa.' },
+            { type: 'p', text: 'Na página pública vês *Estás inscrito como …* com o botão *Gerir inscrição*, e *Os meus torneios* mostra os torneios em que te inscreveste em **Onde jogo**.' },
+          ],
+        },
+        {
+          id: 'teams',
+          title: 'Equipas e duplas',
+          blocks: [
+            { type: 'steps', items: [
+              'O primeiro jogador escolhe **Criar equipa**, indica o nome da equipa e inscreve-se.',
+              'Recebe um **link da equipa** com código QR e envia-o aos colegas.',
+              'Cada colega abre o link da equipa, entra com a **própria conta** e carrega em *Entrar*.',
+              'A equipa fica completa quando tiver jogadores suficientes (dupla: 2; equipa: o mínimo definido pela organização).',
+            ] },
+            { type: 'list', items: [
+              'Com **Mostrar equipas com vagas**, os jogadores também podem escolher uma equipa de uma lista na página de inscrição, sem precisarem do link da equipa.',
+              'Uma equipa nunca aceita mais jogadores do que o máximo. Cada jogador só pode estar numa inscrição por torneio.',
+              'Os jogadores podem sair da equipa antes de o torneio começar. Quando sai o último jogador, a equipa é apagada.',
+            ] },
+            { type: 'p', text: 'Como organizador, abre o menu de jogadores ao lado de uma equipa no separador *Participantes* para copiar o link da equipa, **mover** um jogador para outra equipa com vaga ou **retirar** um jogador. Retirar o último jogador apaga a equipa.' },
+          ],
+        },
+        {
+          id: 'approval',
+          title: 'Aprovar inscrições',
+          blocks: [
+            { type: 'p', text: 'Com **Aprovar cada inscrição** ligado, as novas inscrições ficam à tua espera. Aparecem no separador *Participantes* em **À espera de aprovação**, e o separador mostra uma marca como *+2*.' },
+            { type: 'list', items: [
+              '**Aceitar**: a inscrição fica confirmada e visível na página pública.',
+              '**Rejeitar**: a inscrição é recusada. Jogadores rejeitados não se podem voltar a inscrever; usa *Voltar a pôr em espera* para anular, ou apaga a inscrição para os deixares tentar de novo.',
+              'As inscrições em espera ou rejeitadas só são visíveis para ti e para os jogadores dessa inscrição.',
+            ] },
+            { type: 'warn', text: 'O calendário só usa inscrições **confirmadas e completas**. Inscrições em espera e equipas sem jogadores suficientes ficam de fora; o separador *Calendário* diz-te quantas.' },
+            { type: 'soon', text: 'Convites por email, entrada com Google ou Apple e check-in no dia do torneio estão para breve.' },
           ],
         },
       ],
@@ -406,7 +510,7 @@ const pt: HelpContent = {
               'Mostra a fase que está a ser jogada (a primeira com jogos por disputar).',
               'Liga e grupos: **classificações** ao lado de **A seguir** (jogos ao vivo primeiro) e dos **últimos resultados**.',
               'Eliminatória: o **quadro** completo.',
-              'Um **código QR** no canto para o público acompanhar no telemóvel.',
+              'Um **código QR** no canto para o público acompanhar no telemóvel. Com as inscrições abertas a todos, passa a *Lê para te inscreveres*.',
               'Atualiza-se sozinho; não é preciso mexer durante o evento.',
             ] },
             { type: 'tip', text: 'Carrega em F11 (ou usa o modo de ecrã inteiro do navegador) para esconder as barras do navegador.' },
@@ -447,6 +551,7 @@ const pt: HelpContent = {
               ['Posso mudar o nome ou as regras depois de criar?', 'Ainda não na aplicação. Cria um torneio novo se algo importante estiver errado.'],
               ['Funciona sem internet?', 'Precisas de ligação para guardar resultados. Depois de uma falha de ligação, a página volta a ligar e recupera tudo automaticamente.'],
               ['Quem assiste precisa de conta ou de uma app?', 'Não. Basta um navegador e o link (ou código QR).'],
+              ['Os jogadores podem inscrever-se sozinhos?', 'Sim. No separador *Inscrições* escolhe *Só por convite* ou *Abertas*, abre as inscrições e partilha o link. Vê *Jogadores e inscrições*.'],
             ] },
           ],
         },
@@ -459,7 +564,8 @@ const pt: HelpContent = {
               'Dupla eliminação',
               'Calendário automático com courts / campos e horários',
               'Convidar admins e árbitros',
-              'Inscrição e check-in pelos próprios participantes',
+              'Check-in dos participantes no dia do torneio',
+              'Convites por email e entrada com Google / Apple',
               'Jogadores introduzem os próprios resultados (torneios online)',
               'Editar detalhes e regras do torneio depois de criado',
               'Diretório público de torneios, logótipo e cores do organizador',

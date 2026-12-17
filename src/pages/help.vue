@@ -69,6 +69,7 @@
 
 <script setup lang="ts">
   import {
+    mdiAccountGroupOutline,
     mdiBroadcast,
     mdiClipboardTextOutline,
     mdiHelpCircleOutline,
@@ -93,6 +94,7 @@
   const icons: Record<string, string> = {
     rocket: mdiRocketLaunchOutline,
     clipboard: mdiClipboardTextOutline,
+    account: mdiAccountGroupOutline,
     sitemap: mdiSitemap,
     trophy: mdiTrophyOutline,
     broadcast: mdiBroadcast,

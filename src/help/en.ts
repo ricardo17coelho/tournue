@@ -46,7 +46,7 @@ const en: HelpContent = {
             { type: 'p', text: 'You create the tournament, add participants and generate the matches. During the event you enter scores, and **everyone following the tournament sees every result immediately**, on their phone or on a big screen at the venue. Nobody needs to refresh the page.' },
             { type: 'list', items: [
               '**Organisers** need an account.',
-              '**Players and fans** need nothing: they open a link or scan a QR code.',
+              '**Players** only need an account if the organiser lets them join themselves (see *Players and registration*). **Fans** need nothing: they open a link or scan a QR code.',
               'Works on phones, tablets and computers, in English, German and Portuguese, in light or dark mode.',
             ] },
           ],
@@ -58,7 +58,7 @@ const en: HelpContent = {
             { type: 'steps', items: [
               '**Sign in** (top right). Use the email link, or a password.',
               '**Create a tournament**: pick the sport, give it a name, choose where it is played and who can see it.',
-              '**Add participants** in the *Participants* tab: paste the names, one per line.',
+              '**Add participants** in the *Participants* tab: paste the names, one per line. Or let players join themselves from the *Registration* tab.',
               '**Create a stage** in the *Schedule* tab: pick a format (league, knockout, Americano, ...) and press *Create stage*. All matches are generated.',
               '**Share and play**: send the link or show the QR code from the *Share* tab, then tap matches to enter scores.',
             ] },
@@ -74,7 +74,7 @@ const en: HelpContent = {
               '**Email link**: enter your email and press *Send link*. Open the email and click the link; you are signed in, no password needed.',
               '**Password**: enter email and password. To create an account this way, tick *Create a new account* and optionally enter your name. You may need to confirm your email address first.',
             ] },
-            { type: 'p', text: 'After signing in, *My tournaments* lists every tournament you organise.' },
+            { type: 'p', text: 'After signing in, *My tournaments* lists every tournament you organise and, under *Playing in*, the ones you joined as a player.' },
             { type: 'tip', text: 'No email arrived? Check your spam folder and wait a minute. Sign-in emails are limited per hour, so avoid requesting many links in a row.' },
           ],
         },
@@ -109,7 +109,7 @@ const en: HelpContent = {
             { type: 'table', head: ['Setting', 'Who can see the tournament'], rows: [
               ['Public', 'Anyone with the link. Will also be listed in a public tournament directory (coming soon); until then it behaves like *Link only*.'],
               ['Link only', 'Anyone who has the link or scans the QR code. Not listed anywhere. (Default)'],
-              ['Private', 'Only the organisers. The public link shows *This tournament does not exist or is private*.'],
+              ['Private', 'Only the organisers and the players registered in it. Everyone else sees *This tournament does not exist or is private*. Players can still join with a valid invite link.'],
             ] },
             { type: 'p', text: 'Only organisers can ever change anything, whatever the visibility.' },
           ],
@@ -128,6 +128,7 @@ const en: HelpContent = {
             { type: 'p', text: 'Seeding matters: it decides the groups (snake draw), who gets byes in a knockout, the first Swiss round and the first Mexicano round.' },
             { type: 'tip', text: 'For pairs and teams, enter the pair or team name, e.g. "Ana & Rui" or "FC Example".' },
             { type: 'warn', text: 'A stage uses the participants and seeding **at the moment you create it**. Participants added or reordered later are not included automatically; delete and recreate the stage if needed (this also deletes its results).' },
+            { type: 'p', text: 'Players can also **join themselves** with their own account (see *Players and registration*). Their entries show the players\' names, and entries waiting for your approval appear above the list. With *Accounts required* switched on, adding names by hand is turned off.' },
           ],
         },
         {
@@ -136,7 +137,7 @@ const en: HelpContent = {
           blocks: [
             { type: 'p', text: 'A **stage** is one phase of the tournament with one format: a group stage, a knockout, an Americano, ... In the *Schedule* tab, choose the **format**, set its options, check the preview (e.g. *45 matches in 9 rounds*) and press **Create stage**. All matches are created at once (for Swiss and Mexicano: the first round).' },
             { type: 'p', text: 'Each stage gets its own tab next to *Schedule*, where you enter scores. The list on the right shows how many matches are played. The bin icon deletes a stage with all its matches and results (you are asked to confirm).' },
-            { type: 'p', text: 'You can create several stages in one tournament. Each new stage uses **all participants** in the current seeding.' },
+            { type: 'p', text: 'You can create several stages in one tournament. Each new stage uses **all entries that are ready** in the current seeding: entries waiting for approval and teams without enough players are left out (the *Schedule* tab tells you how many).' },
             { type: 'soon', text: 'Creating a knockout stage from the qualifiers of a group stage (e.g. winner of group A against runner-up of group B) is coming soon.' },
           ],
         },
@@ -167,7 +168,7 @@ const en: HelpContent = {
           id: 'status',
           title: 'Tournament status',
           blocks: [
-            { type: 'p', text: 'At the top of the organiser page you can set the status: **Draft**, **Registration**, **Live** or **Finished**. It is a label for you and appears in *My tournaments* (live tournaments are highlighted). It does not lock anything: you can always edit and enter scores.' },
+            { type: 'p', text: 'At the top of the organiser page you can set the status: **Draft**, **Registration**, **Live** or **Finished**. It appears in *My tournaments* (live tournaments are highlighted). Players can only join while the status is **Registration**, and can edit or leave their entry only before the tournament is **Live**. Apart from that, the status locks nothing: you can always edit and enter scores.' },
           ],
         },
         {
@@ -188,6 +189,109 @@ const en: HelpContent = {
           title: 'Deleting a tournament',
           blocks: [
             { type: 'p', text: 'Open the tournament, go to **Share → Danger zone → Delete tournament** and confirm. The tournament, its participants, stages and all results are deleted permanently and the public link stops working. Only the owner can do this.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'registration',
+      title: 'Players and registration',
+      icon: 'account',
+      sections: [
+        {
+          id: 'self-registration',
+          title: 'Players join themselves',
+          blocks: [
+            { type: 'p', text: 'Instead of typing every name yourself, you can let players **sign up with their own account**. They open a join link, sign in or create a free account, and are added to the tournament. You decide who may join, whether you approve each entry, and how many places there are.' },
+            { type: 'table', head: ['Who can join?', 'What it means'], rows: [
+              ['Closed', 'Only you add participants, by name. (Default)'],
+              ['Invite only', 'Players need an invite link or code from you.'],
+              ['Open', 'Anyone with the join link can sign up.'],
+            ] },
+            { type: 'p', text: '**One entry is a** player, a pair or a team, depending on the sport. Solo players join alone. For pairs and teams, the first player creates the team and invites the others, who each join with their own account (see *Teams and pairs*).' },
+            { type: 'tip', text: 'You can mix both ways: add some names by hand and let others join themselves, unless you switch on *Accounts required*.' },
+          ],
+        },
+        {
+          id: 'registration-setup',
+          title: 'Setting up registration',
+          blocks: [
+            { type: 'steps', items: [
+              'Open your tournament and go to the **Registration** tab.',
+              'Under **Who can join?** choose *Invite only* or *Open*.',
+              'Check **One entry is a** (player, pair or team). For teams, set the minimum and maximum players per team.',
+              'Optionally set **Max. entries**, and switch on **Approve each entry**, **Accounts required** or **Show teams with free spots**.',
+              'Press **Open registration**. This sets the tournament status to *Registration*; players can join from now on.',
+              'Share the join link or invite codes (see the next section). When everyone is in, press **Close registration** or set the status to *Live*.',
+            ] },
+            { type: 'warn', text: 'Once players have joined, the entry type (player, pair or team) can no longer be changed.' },
+          ],
+        },
+        {
+          id: 'invites',
+          title: 'Join links and invite codes',
+          blocks: [
+            { type: 'p', text: 'With **Open** registration there is one join link with a QR code in the *Registration* tab. Anyone who has it can sign up.' },
+            { type: 'p', text: 'With **Invite only**, create **invite codes** with *New invite*. Each code has its own link and QR code; players can also type the code on the join page. The newest active code is shown with a large QR code.' },
+            { type: 'list', items: [
+              '**Max. uses**: the code stops working after that many players joined with it.',
+              '**Expires**: never, or after 1, 7 or 30 days.',
+              '**Turn off** a code at any time (and on again), or delete it. Players who already joined stay in.',
+            ] },
+            { type: 'tip', text: 'With open registration, the big screen shows *Scan to join* instead of the live page QR code. Invite codes are never shown on the big screen.' },
+          ],
+        },
+        {
+          id: 'joining',
+          title: 'Joining as a player',
+          blocks: [
+            { type: 'steps', items: [
+              'Open the join link or scan the QR code.',
+              'Not signed in yet? Press **Create account** or **I have an account**. After signing in (also via the email link) you come back to the same page automatically.',
+              'If asked, enter the **invite code**.',
+              'Check your name (for online tournaments also your gamer tag and platform) and press **Join**. For pairs and teams: create a team or join one.',
+              'Done. The page now shows your entry and updates live, for example as soon as the organiser accepts you.',
+            ] },
+            { type: 'table', head: ['You see', 'What it means'], rows: [
+              ['You\'re in!', 'You are registered and will be in the schedule.'],
+              ['Waiting for the organiser', 'The organiser approves each entry and has not decided yet.'],
+              ['Your team needs more players', 'Your team does not have enough players yet. Send your teammates the team link.'],
+              ['Your entry was rejected', 'The organiser did not accept the entry. You cannot join this tournament again.'],
+            ] },
+            { type: 'p', text: 'While the tournament has not started, you can **edit** your name (or team name) and **leave**. Once it is *Live*, your entry is fixed.' },
+            { type: 'p', text: 'On the public page you see *You\'re registered as …* with a *Manage entry* button, and *My tournaments* lists the tournaments you joined under **Playing in**.' },
+          ],
+        },
+        {
+          id: 'teams',
+          title: 'Teams and pairs',
+          blocks: [
+            { type: 'steps', items: [
+              'The first player chooses **Create a team**, enters the team name and joins.',
+              'They get a **team link** with a QR code. They send it to their teammates.',
+              'Each teammate opens the team link, signs in with **their own account** and presses *Join*.',
+              'The team is complete once it has enough players (a pair: 2; a team: the minimum the organiser set).',
+            ] },
+            { type: 'list', items: [
+              'With **Show teams with free spots**, players can also pick a team from a list on the join page instead of needing its team link.',
+              'A team never takes more players than the maximum. Every player can only be in one entry per tournament.',
+              'Players can leave their team before the tournament starts. When the last player leaves, the team is deleted.',
+            ] },
+            { type: 'p', text: 'As organiser, open the players menu next to a team in the *Participants* tab to copy its team link, **move** a player to another team with a free spot, or **remove** a player. Removing the last player deletes the team.' },
+          ],
+        },
+        {
+          id: 'approval',
+          title: 'Approving entries',
+          blocks: [
+            { type: 'p', text: 'With **Approve each entry** switched on, new entries wait for you. They appear in the *Participants* tab under **Waiting for approval**, and the tab shows a badge such as *+2*.' },
+            { type: 'list', items: [
+              '**Accept**: the entry is confirmed and becomes visible on the public page.',
+              '**Reject**: the entry is refused. Rejected players cannot join again; use *Back to waiting* to undo, or delete the entry to let them try again.',
+              'Entries waiting for approval or rejected are only visible to you and to the players of that entry.',
+            ] },
+            { type: 'warn', text: 'Schedules only use entries that are **confirmed and complete**. Entries waiting for approval and teams without enough players are left out; the *Schedule* tab tells you how many.' },
+            { type: 'soon', text: 'Email invitations, sign-in with Google or Apple, and check-in on match day are coming soon.' },
           ],
         },
       ],
@@ -406,7 +510,7 @@ const en: HelpContent = {
               'Shows the stage currently being played (the first one with unplayed matches).',
               'League and groups: **standings** next to **Up next** (live matches first) and the **latest results**.',
               'Knockout: the full **bracket**.',
-              'A **QR code** in the corner so the audience can follow on their phones.',
+              'A **QR code** in the corner so the audience can follow on their phones. While registration is open to everyone, it becomes *Scan to join*.',
               'Updates by itself; no need to touch it during the event.',
             ] },
             { type: 'tip', text: 'Press F11 (or use the browser\'s full-screen mode) to hide the browser bars.' },
@@ -447,6 +551,7 @@ const en: HelpContent = {
               ['Can I change the name or rules after creating?', 'Not in the app yet. Create a new tournament if something important is wrong.'],
               ['Does it work offline?', 'You need an internet connection to save scores. After a connection drop, the page reconnects and catches up automatically.'],
               ['Do viewers need an account or an app?', 'No. A browser and the link (or QR code) are enough.'],
+              ['Can players sign up themselves?', 'Yes. In the *Registration* tab choose *Invite only* or *Open*, open registration and share the join link. See *Players and registration*.'],
             ] },
           ],
         },
@@ -459,7 +564,8 @@ const en: HelpContent = {
               'Double elimination',
               'Automatic schedule with courts / pitches and times',
               'Inviting admins and referees',
-              'Self-registration and check-in for participants',
+              'Check-in for participants on match day',
+              'Email invitations and sign-in with Google / Apple',
               'Players reporting their own results (online tournaments)',
               'Editing tournament details and rules after creation',
               'Public tournament directory, organiser logo and colours',

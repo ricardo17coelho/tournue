@@ -19,7 +19,8 @@ const router = createRouter({
       return saved
     }
     if (to.hash) {
-      return { el: decodeURIComponent(to.hash), behavior: 'smooth' }
+      // keep the target below the app bar (the router ignores CSS scroll-margin)
+      return { el: decodeURIComponent(to.hash), top: 80, behavior: 'smooth' }
     }
     return { top: 0 }
   },
