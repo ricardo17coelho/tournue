@@ -5,7 +5,8 @@
     "signIn": "Entrar",
     "help": "Ajuda",
     "menu": "Menu",
-    "language": "Idioma"
+    "language": "Idioma",
+    "account": "Conta"
   },
   "common": {
     "areYouSure": "Tens a certeza?",

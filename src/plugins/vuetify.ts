@@ -47,6 +47,7 @@ export default createVuetify({
     VBtn: { rounded: 'lg', class: 'text-none font-weight-semibold' },
     VTab: { rounded: 'lg', class: 'text-none font-weight-semibold' },
     VChip: { rounded: 'lg' },
+    VList: { slim: true },
     VDialog: { scrim: 'rgba(0,0,0,0.55)' },
     VTextField: { variant: 'outlined', density: 'comfortable' },
     VTextarea: { variant: 'outlined', density: 'comfortable' },

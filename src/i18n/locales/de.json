@@ -5,7 +5,8 @@
     "signIn": "Anmelden",
     "help": "Hilfe",
     "menu": "Menü",
-    "language": "Sprache"
+    "language": "Sprache",
+    "account": "Konto"
   },
   "common": {
     "areYouSure": "Bist du sicher?",

@@ -5,7 +5,8 @@
     "signIn": "Sign in",
     "help": "Help",
     "menu": "Menu",
-    "language": "Language"
+    "language": "Language",
+    "account": "Account"
   },
   "common": {
     "areYouSure": "Are you sure?",
