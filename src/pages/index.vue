@@ -25,19 +25,11 @@
               :prepend-icon="mdiTrophyOutline"
               rounded="lg"
               size="x-large"
-              :to="auth.isSignedIn ? '/tournaments/new' : '/auth/sign-in?redirect=/tournaments/new'"
+              to="/auth/sign-in?redirect=/tournaments/new"
               variant="flat"
             >
               {{ t('home.cta') }}
             </v-btn>
-
-            <v-btn
-              v-if="auth.isSignedIn"
-              rounded="lg"
-              size="x-large"
-              to="/dashboard"
-              variant="tonal"
-            >{{ t('nav.dashboard') }}</v-btn>
 
             <v-btn
               :append-icon="mdiArrowRight"
@@ -175,7 +167,7 @@
           color="white"
           rounded="lg"
           size="x-large"
-          :to="auth.isSignedIn ? '/tournaments/new' : '/auth/sign-in?redirect=/tournaments/new'"
+          to="/auth/sign-in?redirect=/tournaments/new"
           variant="flat"
         >
           <span class="text-primary font-weight-bold">{{ t('home.cta') }}</span>
@@ -201,10 +193,11 @@
   import TeamAvatar from '@/components/TeamAvatar.vue'
   import { SPORTS } from '@/engine'
   import { categoryGradient, sportIcon } from '@/lib/ui'
-  import { useAuthStore } from '@/stores/auth'
+
+  // Signed-in users land on their dashboard instead (see router guard)
+  definePage({ meta: { guestOnly: true } })
 
   const { t } = useI18n()
-  const auth = useAuthStore()
 
   const features = [
     { key: 'realtime', icon: mdiBroadcast, color: '#E11D48' },

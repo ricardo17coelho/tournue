@@ -6,6 +6,8 @@ declare module 'vue-router' {
   interface RouteMeta {
     /** Redirect to sign-in when there is no session. */
     requiresAuth?: boolean
+    /** Only for visitors without a session (e.g. the landing page); signed-in users go to the dashboard. */
+    guestOnly?: boolean
     /** Full-screen page without the app bar (presentation mode). */
     bare?: boolean
   }
@@ -27,13 +29,16 @@ const router = createRouter({
 })
 
 router.beforeEach(async to => {
-  if (!to.meta.requiresAuth) {
+  if (!to.meta.requiresAuth && !to.meta.guestOnly) {
     return
   }
   const auth = useAuthStore()
   await auth.init()
-  if (!auth.isSignedIn) {
+  if (to.meta.requiresAuth && !auth.isSignedIn) {
     return { path: '/auth/sign-in', query: { redirect: to.fullPath } }
+  }
+  if (to.meta.guestOnly && auth.isSignedIn) {
+    return { path: '/dashboard', replace: true }
   }
 })
 
