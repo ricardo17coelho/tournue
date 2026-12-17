@@ -12,8 +12,8 @@
       <LiveBadge glass :status="live.status.value" :viewers="live.viewers.value" />
 
       <div class="bg-white rounded-lg pa-2 pb-1 text-center flex-shrink-0">
-        <QrcodeVue :size="104" :value="publicUrl(tournament.slug)" />
-        <div class="t-eyebrow text-label-small font-weight-bold text-uppercase">{{ t('screen.scan') }}</div>
+        <QrcodeVue :size="104" :value="joinOpen ? joinUrl(tournament.slug) : publicUrl(tournament.slug)" />
+        <div class="t-eyebrow text-label-small font-weight-bold text-uppercase">{{ joinOpen ? t('screen.scanJoin') : t('screen.scan') }}</div>
       </div>
     </header>
 
@@ -87,6 +87,7 @@
   import { useLiveTournament } from '@/composables/useLiveTournament'
   import { useStageViews } from '@/composables/useStageViews'
   import { getSport } from '@/engine'
+  import { joinUrl } from '@/lib/registration'
   import { stageSettings } from '@/lib/settings'
   import { categoryGradient, publicUrl, sportIcon } from '@/lib/ui'
 
@@ -97,6 +98,8 @@
   const live = useLiveTournament({ slug: () => route.params.slug })
   const views = useStageViews(live)
   const tournament = computed(() => live.tournament.value)
+  /** Open registration: the QR code lets people join (invite codes stay private). */
+  const joinOpen = computed(() => tournament.value?.status === 'registration' && tournament.value.registration_mode === 'open')
 
   /** The stage being played: the first one with unfinished matches, else the last. */
   const current = computed(() => views.value.find(v => !v.finished) ?? views.value.at(-1))

@@ -90,6 +90,7 @@
   import { useI18n } from 'vue-i18n'
   import { useRoute, useRouter } from 'vue-router'
   import AppLogo from '@/components/AppLogo.vue'
+  import { rememberRedirect, safeRedirect, takeRedirect } from '@/lib/redirect'
   import { useAuthStore } from '@/stores/auth'
 
   const { t } = useI18n()
@@ -97,26 +98,24 @@
   const route = useRoute()
   const router = useRouter()
 
-  const tab = ref<'magic' | 'password'>('magic')
+  // ?signup=1 (from the join page): open the "create account" form directly
+  const wantsSignUp = route.query.signup === '1'
+  const tab = ref<'magic' | 'password'>(wantsSignUp ? 'password' : 'magic')
   const email = ref('')
   const password = ref('')
   const displayName = ref('')
-  const signUp = ref(false)
+  const signUp = ref(wantsSignUp)
   const busy = ref(false)
   const message = ref<{ type: 'success' | 'error', text: string } | null>(null)
 
-  function redirect () {
-    const r = route.query.redirect
-    return typeof r === 'string' && r.startsWith('/') ? r : '/dashboard'
-  }
+  const redirect = () => safeRedirect(route.query.redirect)
 
   async function submit () {
     busy.value = true
     message.value = null
     try {
-      if (redirect() !== '/dashboard') {
-        sessionStorage.setItem('tournue.redirect', redirect())
-      }
+      // Email links come back through /auth/callback, possibly in a new tab
+      rememberRedirect(redirect())
       if (tab.value === 'magic') {
         await auth.signInWithMagicLink(email.value)
         message.value = { type: 'success', text: t('auth.linkSent') }
@@ -125,11 +124,11 @@
         if (needsConfirmation) {
           message.value = { type: 'success', text: t('auth.confirmEmail') }
         } else {
-          await router.replace(redirect())
+          await router.replace(takeRedirect())
         }
       } else {
         await auth.signInWithPassword(email.value, password.value)
-        await router.replace(redirect())
+        await router.replace(takeRedirect())
       }
     } catch (error) {
       message.value = { type: 'error', text: error instanceof Error ? error.message : String(error) }

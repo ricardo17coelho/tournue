@@ -18,6 +18,52 @@
       >{{ t('dashboard.new') }}</v-btn>
     </div>
 
+    <section v-if="playing.length > 0" class="mb-10">
+      <h2 class="d-flex align-center ga-2 text-title-large font-weight-bold mb-4">
+        <v-icon color="primary" :icon="mdiAccountCheckOutline" />
+        {{ t('dashboard.playing') }}
+      </h2>
+
+      <v-row dense>
+        <v-col
+          v-for="p in playing"
+          :key="p.entry.id"
+          cols="12"
+          md="4"
+          sm="6"
+        >
+          <v-card border class="d-flex align-center ga-3 pa-3 h-100 t-lift" :to="`/t/${p.tournament.slug}`">
+            <v-avatar class="text-white" rounded="lg" size="48" :style="{ background: categoryGradient(getSport(p.tournament.sport).category) }">
+              <v-icon :icon="sportIcon(getSport(p.tournament.sport).icon)" />
+            </v-avatar>
+
+            <div class="flex-1-1-0 overflow-hidden">
+              <div class="font-weight-bold text-truncate">{{ p.tournament.name }}</div>
+
+              <div class="text-body-small text-medium-emphasis text-truncate">
+                {{ p.entry.name }}<template v-if="p.tournament.starts_at"> · {{ d(new Date(p.tournament.starts_at), 'short') }}</template>
+              </div>
+            </div>
+
+            <v-chip
+              v-if="p.tournament.status === 'live'"
+              class="font-weight-bold text-uppercase"
+              color="live"
+              size="x-small"
+              variant="flat"
+            >{{ t('status.live') }}</v-chip>
+
+            <v-chip v-else :color="STATE_COLOR[p.state]" size="x-small" variant="tonal">{{ t(`registration.states.${p.state}`) }}</v-chip>
+          </v-card>
+        </v-col>
+      </v-row>
+
+      <h2 class="d-flex align-center ga-2 text-title-large font-weight-bold mt-10">
+        <v-icon color="primary" :icon="mdiTrophyOutline" />
+        {{ t('dashboard.organising') }}
+      </h2>
+    </section>
+
     <v-row v-if="loading">
       <v-col
         v-for="i in 3"
@@ -93,11 +139,15 @@
 
 <script setup lang="ts">
   import type { TournamentRow } from '@/lib/database.types'
-  import { mdiCalendar, mdiMapMarkerOutline, mdiPlus, mdiTrophyOutline, mdiWeb } from '@mdi/js'
-  import { onMounted, ref } from 'vue'
+  import type { EntryState } from '@/lib/registration'
+  import type { MyEntry } from '@/services/registration'
+  import { mdiAccountCheckOutline, mdiCalendar, mdiMapMarkerOutline, mdiPlus, mdiTrophyOutline, mdiWeb } from '@mdi/js'
+  import { computed, onMounted, ref, shallowRef } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { getSport } from '@/engine'
+  import { entrySizeBounds, entryState } from '@/lib/registration'
   import { categoryGradient, sportIcon } from '@/lib/ui'
+  import { myEntries } from '@/services/registration'
   import { myTournaments } from '@/services/tournaments'
   import { useAuthStore } from '@/stores/auth'
   import { useToasts } from '@/stores/toasts'
@@ -108,11 +158,23 @@
   const auth = useAuthStore()
   const toasts = useToasts()
   const tournaments = ref<TournamentRow[]>([])
+  const entries = shallowRef<MyEntry[]>([])
   const loading = ref(true)
+
+  const STATE_COLOR: Record<EntryState, string> = { ready: 'success', incomplete: 'warning', pending: 'accent', rejected: 'error' }
+  const playing = computed(() => entries.value.map(e => ({
+    ...e,
+    state: entryState(e.entry, e.members.length, entrySizeBounds(e.tournament)),
+  })))
 
   onMounted(async () => {
     await auth.init()
-    tournaments.value = (await toasts.guard(() => myTournaments(auth.user!.id))) ?? []
+    const [organising, mine] = await Promise.all([
+      toasts.guard(() => myTournaments(auth.user!.id)),
+      toasts.guard(() => myEntries(auth.user!.id)),
+    ])
+    tournaments.value = organising ?? []
+    entries.value = mine ?? []
     loading.value = false
   })
 </script>

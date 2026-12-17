@@ -153,6 +153,17 @@ export type JoinInfo = {
   teams: { participant_id: string, name: string, members: number }[] | null
 }
 
+/** Result of `get_team_invite` (null when the team code is unknown). */
+export type TeamInvite = {
+  participant_id: string
+  tournament_slug: string
+  name: string
+  status: Enums['registration_status']
+  members: string[]
+  min_members: number
+  max_members: number | null
+}
+
 export type LocationRow = {
   id: string
   tournament_id: string
@@ -252,6 +263,7 @@ export type Database = {
       is_tournament_member: { Args: { tid: string }, Returns: boolean }
       is_entry_member: { Args: { pid: string }, Returns: boolean }
       gen_code: { Args: { len?: number }, Returns: string }
+      get_team_invite: { Args: { team_code: string }, Returns: TeamInvite | null }
       get_join_info: { Args: { slug: string, code?: string | null }, Returns: JoinInfo | null }
       join_tournament: { Args: { slug: string, code?: string | null, name?: string | null, meta?: Json }, Returns: string }
       create_team: {

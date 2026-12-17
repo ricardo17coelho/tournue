@@ -80,6 +80,13 @@ declare module 'vue-router/auto-routes' {
       { slug: ParamValue<false> },
       | never
     >,
+    '/t/[slug]/join': RouteRecordInfo<
+      '/t/[slug]/join',
+      '/t/:slug/join',
+      { slug: ParamValue<true> },
+      { slug: ParamValue<false> },
+      | never
+    >,
     '/t/[slug]/screen': RouteRecordInfo<
       '/t/[slug]/screen',
       '/t/:slug/screen',
@@ -165,6 +172,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/t/[slug]/index.vue': {
       routes:
         | '/t/[slug]/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/t/[slug]/join.vue': {
+      routes:
+        | '/t/[slug]/join'
       views:
         | never
       pathParamNames:

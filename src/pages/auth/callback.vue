@@ -15,6 +15,7 @@
 <script setup lang="ts">
   import { onMounted, ref } from 'vue'
   import { useRouter } from 'vue-router'
+  import { takeRedirect } from '@/lib/redirect'
   import { useAuthStore } from '@/stores/auth'
 
   // supabase-js exchanges the PKCE code from the URL automatically (detectSessionInUrl).
@@ -30,8 +31,7 @@
       return
     }
     await auth.init()
-    const target = sessionStorage.getItem('tournue.redirect') ?? '/dashboard'
-    sessionStorage.removeItem('tournue.redirect')
+    const target = takeRedirect()
     await router.replace(auth.isSignedIn ? target : '/auth/sign-in')
   })
 </script>

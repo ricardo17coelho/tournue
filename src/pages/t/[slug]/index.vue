@@ -22,6 +22,8 @@
         </template>
       </TournamentHeader>
 
+      <JoinBanner :live="live" :tournament="tournament" />
+
       <p v-if="tournament.description" class="bg-surface border rounded-xl pa-4 mt-4 text-body-large text-pre-line">{{ tournament.description }}</p>
 
       <!-- Live now -->
@@ -92,6 +94,7 @@
   import { useI18n } from 'vue-i18n'
   import { useRoute } from 'vue-router'
   import { useDisplay } from 'vuetify'
+  import JoinBanner from '@/components/JoinBanner.vue'
   import LiveBadge from '@/components/LiveBadge.vue'
   import MatchCard from '@/components/MatchCard.vue'
   import StageDisplay from '@/components/StageDisplay.vue'

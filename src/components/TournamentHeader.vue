@@ -10,7 +10,7 @@
         <v-icon :icon="sportIcon(sport.icon)" :size="compact ? 26 : 34" />
       </v-avatar>
 
-      <div class="flex-1-1-0 overflow-hidden">
+      <div class="t-header__text flex-1-1-0 overflow-hidden">
         <div class="t-eyebrow text-label-small font-weight-bold text-uppercase opacity-80">
           {{ t(`sports.${sport.key}`) }}<template v-if="tournament.mode !== 'physical'"> · {{ t(`mode.${tournament.mode}`) }}</template>
         </div>
@@ -38,12 +38,14 @@
   import { getSport } from '@/engine'
   import { categoryGradient, sportIcon } from '@/lib/ui'
 
-  const props = defineProps<{ tournament: TournamentRow, compact?: boolean }>()
+  const props = defineProps<{ tournament: Pick<TournamentRow, 'name' | 'sport' | 'mode' | 'location' | 'starts_at'>, compact?: boolean }>()
   const { t, d } = useI18n()
   const sport = computed(() => getSport(props.tournament.sport))
 </script>
 
 <style scoped>
+  /* wrap the actions below the title on phones instead of squeezing it */
+  .t-header__text { min-width: 200px; }
   /* Decorative light + stripes over the sport gradient */
   .t-header::before {
     content: ''; position: absolute; inset: 0; pointer-events: none;

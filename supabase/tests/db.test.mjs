@@ -247,3 +247,8 @@ const sneaky = await as('authenticated', U5, `update public.participant_members 
 assert(sneaky.rows.length === 0, 'players cannot move themselves between teams')
 await expectFail('players cannot insert member rows directly', () => as('authenticated', U2, `insert into public.participant_members (participant_id, tournament_id, user_id, display_name) values ($1, $2, $3, 'x')`, [lob.participant_id, pad.id, U2]))
 await expectFail('internal functions are not callable', () => as('authenticated', U2, `select public.registration_target($1, null, 'skip')`, [pad.id]))
+
+// Team preview from a team code
+const lobInfo = (await rpc(null, `select public.get_team_invite($1) j`, [lob.team_code.toLowerCase()])).j
+assert(lobInfo.name === 'Lob' && lobInfo.tournament_slug === pad.slug && lobInfo.max_members === 2 && lobInfo.members.length === 1, 'team preview from a team code')
+assert((await rpc(null, `select public.get_team_invite('NOPENOPE') j`)).j === null, 'unknown team code: no preview')
