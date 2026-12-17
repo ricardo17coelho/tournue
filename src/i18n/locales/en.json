@@ -12,7 +12,8 @@
     "cancel": "Cancel",
     "delete": "Delete",
     "soon": "soon",
-    "required": "Required"
+    "required": "Required",
+    "close": "Close"
   },
   "home": {
     "badge": "Live results",
@@ -300,5 +301,119 @@
   "update": {
     "available": "A new version of Tournue is available.",
     "reload": "Reload"
+  },
+  "registration": {
+    "tab": "Registration",
+    "title": "Registration",
+    "subtitle": "Let players join with their own account.",
+    "statusOpen": "Registration is open",
+    "statusClosed": "Registration is not open",
+    "statusHintDraft": "Players can join once you open registration.",
+    "statusHintClosedMode": "Choose \"Invite only\" or \"Open\" first.",
+    "statusHintStarted": "The tournament has started: nobody can join or leave any more.",
+    "open": "Open registration",
+    "close": "Close registration",
+    "entries": "{n} entry | {n} entries",
+    "entriesOf": "{n} / {max} entries",
+    "mode": "Who can join?",
+    "modes": {
+      "closed": {
+        "name": "Closed",
+        "text": "Only you add participants, by name."
+      },
+      "invite": {
+        "name": "Invite only",
+        "text": "Players need an invite link or code."
+      },
+      "open": {
+        "name": "Open",
+        "text": "Anyone with the join link can sign up."
+      }
+    },
+    "entryKind": "One entry is a",
+    "entryKindLocked": "Players have already joined, so the entry type can no longer change.",
+    "teamMin": "Min. players per team",
+    "teamMax": "Max. players per team",
+    "teamMaxError": "Must be at least the minimum",
+    "noLimit": "No limit",
+    "maxParticipants": "Max. entries",
+    "requireApproval": "Approve each entry",
+    "requireApprovalHint": "New entries wait until you accept them.",
+    "requireAccount": "Accounts required",
+    "requireAccountHint": "Every player joins with their own account. Adding names by hand is turned off.",
+    "showTeamList": "Show teams with free spots",
+    "showTeamListHint": "Players can pick a team from a list instead of needing its team link.",
+    "links": "Join link",
+    "linkHint": "Players open it, sign in or create an account, and join.",
+    "closedHint": "Registration is closed. Choose \"Invite only\" or \"Open\" to let players join themselves.",
+    "newestInvite": "Newest active invite",
+    "invites": "Invite codes",
+    "invitesHint": "Each code has its own link. Limit how often it can be used, let it expire, or turn it off at any time.",
+    "maxUses": "Max. uses",
+    "expires": "Expires",
+    "expiry": {
+      "never": "Never",
+      "day": "In 1 day",
+      "week": "In 7 days",
+      "month": "In 30 days"
+    },
+    "newInvite": "New invite",
+    "noInvites": "No invite codes yet. Create one to get a join link.",
+    "inviteStates": {
+      "active": "Active",
+      "revoked": "Turned off",
+      "expired": "Expired",
+      "used_up": "Used up"
+    },
+    "used": "Used {uses}×",
+    "usedOf": "{uses} of {max} used",
+    "expiresOn": "expires {date}",
+    "copyLink": "Copy link",
+    "showQr": "Show QR code",
+    "revoke": "Turn off",
+    "restore": "Turn on again",
+    "linkCopied": "Link copied",
+    "pending": "Waiting for approval",
+    "pendingHint": "Accept or reject entries. Players see your decision right away.",
+    "noPending": "Nobody is waiting.",
+    "approve": "Accept",
+    "reject": "Reject",
+    "rejected": "Rejected",
+    "rejectedHint": "Rejected players cannot join again. Delete the entry to let them try again.",
+    "unreject": "Back to waiting",
+    "states": {
+      "ready": "Ready",
+      "incomplete": "Incomplete",
+      "pending": "Waiting",
+      "rejected": "Rejected"
+    },
+    "members": "{n}/{max}",
+    "membersOpen": "{n} (min. {min})",
+    "account": "Joined with an account",
+    "manageMembers": "Players",
+    "copyTeamLink": "Copy team link",
+    "moveTo": "Move to",
+    "removePlayer": "Remove from entry",
+    "removeLast": "Last player: the entry is deleted",
+    "accountsOnly": "This tournament only accepts players who join with their own account. Share the join link from the Registration tab.",
+    "goToRegistration": "Go to registration",
+    "leftOut": "1 entry is left out: waiting for approval or team not complete yet. | {n} entries are left out: waiting for approval or team not complete yet.",
+    "errors": {
+      "not_signed_in": "Please sign in first.",
+      "not_found": "Tournament not found.",
+      "registration_closed": "Registration is closed.",
+      "invite_required": "You need an invite code to join.",
+      "invalid_code": "This invite code is not valid (any more).",
+      "already_registered": "You are already registered in this tournament.",
+      "full": "The tournament is full.",
+      "wrong_entry_kind": "This tournament uses a different entry type.",
+      "name_required": "Please enter a name.",
+      "invalid_meta": "Some details are not valid.",
+      "team_not_found": "Team not found. Check the team link.",
+      "team_full": "This team is already complete.",
+      "team_rejected": "This entry was rejected by the organiser.",
+      "not_a_member": "You are not part of this entry.",
+      "account_required": "This tournament only accepts players who join with their own account."
+    }
   }
 }

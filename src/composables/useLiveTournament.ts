@@ -1,15 +1,20 @@
 import type {
   LocationRow,
   MatchRow,
+  ParticipantCodeRow,
+  ParticipantMemberRow,
   ParticipantRow,
   StageEntryRow,
   StageGroupRow,
   StageRow,
+  TournamentInviteRow,
   TournamentRow,
 } from '@/lib/database.types'
+import type { EntryState } from '@/lib/registration'
 import type { RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js'
 import type { MaybeRefOrGetter, Ref } from 'vue'
 import { computed, onScopeDispose, ref, shallowRef, toValue, watch } from 'vue'
+import { entrySizeBounds, entryState } from '@/lib/registration'
 import { supabase } from '@/lib/supabase'
 
 export type LiveStatus = 'idle' | 'loading' | 'live' | 'reconnecting' | 'not_found' | 'error'
@@ -34,8 +39,14 @@ function applyChange<T extends Keyed> (list: Ref<T[]>, payload: RealtimePostgres
  *
  * Usage:
  *   const live = useLiveTournament({ slug: () => route.params.slug })
+ *
+ * `manage: true` (organiser pages) also loads invite and team codes.
  */
-export function useLiveTournament (by: { id?: MaybeRefOrGetter<string | undefined>, slug?: MaybeRefOrGetter<string | undefined> }) {
+export function useLiveTournament (by: {
+  id?: MaybeRefOrGetter<string | undefined>
+  slug?: MaybeRefOrGetter<string | undefined>
+  manage?: boolean
+}) {
   const status = ref<LiveStatus>('idle')
   const error = ref<string | null>(null)
   const tournament = shallowRef<TournamentRow | null>(null)
@@ -45,6 +56,9 @@ export function useLiveTournament (by: { id?: MaybeRefOrGetter<string | undefine
   const groups = shallowRef<StageGroupRow[]>([])
   const entries = shallowRef<StageEntryRow[]>([])
   const matches = shallowRef<MatchRow[]>([])
+  const members = shallowRef<ParticipantMemberRow[]>([])
+  const invites = shallowRef<TournamentInviteRow[]>([])
+  const codes = shallowRef<ParticipantCodeRow[]>([])
   const viewers = ref(0)
 
   let channel: RealtimeChannel | null = null
@@ -63,6 +77,29 @@ export function useLiveTournament (by: { id?: MaybeRefOrGetter<string | undefine
       throw e
     }
     return data
+  }
+
+  async function fetchMembers (tid: string) {
+    const { data, error: e } = await supabase.from('participant_members').select('*').eq('tournament_id', tid).order('joined_at')
+    if (e) {
+      throw e
+    }
+    members.value = data ?? []
+  }
+
+  async function fetchManaged (tid: string) {
+    if (!by.manage) {
+      return
+    }
+    const [i, c] = await Promise.all([
+      supabase.from('tournament_invites').select('*').eq('tournament_id', tid).order('created_at'),
+      supabase.from('participant_codes').select('*').eq('tournament_id', tid),
+    ])
+    if (i.error ?? c.error) {
+      throw i.error ?? c.error
+    }
+    invites.value = i.data ?? []
+    codes.value = c.data ?? []
   }
 
   async function fetchChildren (tid: string) {
@@ -84,6 +121,7 @@ export function useLiveTournament (by: { id?: MaybeRefOrGetter<string | undefine
     groups.value = g.data ?? []
     entries.value = e.data ?? []
     matches.value = m.data ?? []
+    await Promise.all([fetchMembers(tid), fetchManaged(tid)])
   }
 
   function subscribe (tid: string) {
@@ -94,7 +132,15 @@ export function useLiveTournament (by: { id?: MaybeRefOrGetter<string | undefine
       .on<TournamentRow>('postgres_changes', { event: '*', schema: 'public', table: 'tournaments', filter: `id=eq.${tid}` }, payload => {
         tournament.value = payload.eventType === 'DELETE' ? null : payload.new
       })
-      .on<ParticipantRow>('postgres_changes', { event: '*', schema: 'public', table: 'participants', filter }, p => applyChange(participants, p))
+      .on<ParticipantRow>('postgres_changes', { event: '*', schema: 'public', table: 'participants', filter }, p => {
+        applyChange(participants, p)
+        // entry deleted or approved: its members' visibility changed too
+        void fetchMembers(tid).catch(() => {})
+      })
+      // composite keys: refetch the (small) lists
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'participant_members', filter }, () => {
+        void fetchMembers(tid).catch(() => {})
+      })
       .on<LocationRow>('postgres_changes', { event: '*', schema: 'public', table: 'locations', filter }, p => applyChange(locations, p))
       .on<StageRow>('postgres_changes', { event: '*', schema: 'public', table: 'stages', filter }, p => applyChange(stages, p))
       .on<StageGroupRow>('postgres_changes', { event: '*', schema: 'public', table: 'stage_groups', filter }, p => applyChange(groups, p))
@@ -104,6 +150,15 @@ export function useLiveTournament (by: { id?: MaybeRefOrGetter<string | undefine
         const { data } = await supabase.from('stage_entries').select('*').eq('tournament_id', tid)
         entries.value = data ?? []
       })
+    if (by.manage) {
+      channel
+        .on<TournamentInviteRow>('postgres_changes', { event: '*', schema: 'public', table: 'tournament_invites', filter }, p => applyChange(invites, p))
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'participant_codes', filter }, () => {
+          void fetchManaged(tid).catch(() => {})
+        })
+    }
+
+    channel
       .on('presence', { event: 'sync' }, () => {
         viewers.value = Object.keys(channel?.presenceState() ?? {}).length
       })
@@ -161,6 +216,20 @@ export function useLiveTournament (by: { id?: MaybeRefOrGetter<string | undefine
   const nameOf = (ids: readonly string[], fallback = '–') =>
     ids.length === 0 ? fallback : ids.map(id => participantsById.value.get(id)?.name ?? '?').join(' / ')
 
+  /** Player accounts per entry, in joining order. */
+  const membersOf = computed(() => {
+    const map = new Map<string, ParticipantMemberRow[]>()
+    for (const m of members.value) {
+      map.set(m.participant_id, [...(map.get(m.participant_id) ?? []), m])
+    }
+    return map
+  })
+  const bounds = computed(() => tournament.value ? entrySizeBounds(tournament.value) : { min: 1, max: 1 })
+  const stateOf = (p: ParticipantRow): EntryState => entryState(p, membersOf.value.get(p.id)?.length ?? 0, bounds.value)
+  /** Entries that take part in schedules: confirmed and complete. */
+  const ready = computed(() => seeded.value.filter(p => stateOf(p) === 'ready'))
+  const teamCodeOf = computed(() => new Map(codes.value.map(c => [c.participant_id, c.code])))
+
   return {
     status,
     error,
@@ -172,9 +241,16 @@ export function useLiveTournament (by: { id?: MaybeRefOrGetter<string | undefine
     groups,
     entries,
     matches,
+    members,
+    invites,
     viewers,
     participantsById,
     nameOf,
+    membersOf,
+    bounds,
+    stateOf,
+    ready,
+    teamCodeOf,
     reload: load,
   }
 }

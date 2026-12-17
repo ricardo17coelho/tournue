@@ -184,6 +184,7 @@
       name: name.value.trim(),
       description: description.value.trim() || null,
       sport: sport.value,
+      entry_kind: preset.value.participantKinds[0] ?? 'player',
       mode: mode.value,
       visibility: visibility.value,
       starts_at: startsAt.value ? new Date(startsAt.value).toISOString() : null,

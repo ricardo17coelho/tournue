@@ -11,6 +11,15 @@
           </div>
         </div>
 
+        <v-alert
+          v-if="leftOut"
+          class="mb-4"
+          density="compact"
+          :icon="mdiAccountClockOutline"
+          type="warning"
+          variant="tonal"
+        >{{ t('registration.leftOut', { n: leftOut }, leftOut) }}</v-alert>
+
         <v-item-group v-model="format" class="mb-4" mandatory>
           <v-row dense>
             <v-item
@@ -173,7 +182,7 @@
   import type { StageView } from '@/composables/useStageViews'
   import type { StageFormat } from '@/engine'
   import type { TournamentRow } from '@/lib/database.types'
-  import { mdiAccountSwitchOutline, mdiArrowRight, mdiCheckCircle, mdiDeleteOutline, mdiPlus, mdiShuffleVariant, mdiSitemapOutline, mdiSwapHorizontalBold, mdiTableLarge, mdiTournament } from '@mdi/js'
+  import { mdiAccountClockOutline, mdiAccountSwitchOutline, mdiArrowRight, mdiCheckCircle, mdiDeleteOutline, mdiPlus, mdiShuffleVariant, mdiSitemapOutline, mdiSwapHorizontalBold, mdiTableLarge, mdiTournament } from '@mdi/js'
   import { computed, ref, watch } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { getSport } from '@/engine'
@@ -184,6 +193,8 @@
     tournament: TournamentRow
     participantIds: string[]
     views: StageView[]
+    /** entries not ready yet (waiting for approval or incomplete teams) */
+    leftOut?: number
   }>()
   const { t } = useI18n()
   const toasts = useToasts()

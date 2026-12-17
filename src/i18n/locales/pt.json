@@ -12,7 +12,8 @@
     "cancel": "Cancelar",
     "delete": "Apagar",
     "soon": "em breve",
-    "required": "Obrigatório"
+    "required": "Obrigatório",
+    "close": "Fechar"
   },
   "home": {
     "badge": "Resultados ao vivo",
@@ -300,5 +301,119 @@
   "update": {
     "available": "Está disponível uma nova versão do Tournue.",
     "reload": "Recarregar"
+  },
+  "registration": {
+    "tab": "Inscrições",
+    "title": "Inscrições",
+    "subtitle": "Os jogadores inscrevem-se com a própria conta.",
+    "statusOpen": "Inscrições abertas",
+    "statusClosed": "Inscrições não estão abertas",
+    "statusHintDraft": "Os jogadores podem inscrever-se assim que abrires as inscrições.",
+    "statusHintClosedMode": "Escolhe primeiro «Só por convite» ou «Abertas».",
+    "statusHintStarted": "O torneio já começou: ninguém se pode inscrever nem sair.",
+    "open": "Abrir inscrições",
+    "close": "Fechar inscrições",
+    "entries": "{n} inscrição | {n} inscrições",
+    "entriesOf": "{n} / {max} inscrições",
+    "mode": "Quem se pode inscrever?",
+    "modes": {
+      "closed": {
+        "name": "Fechadas",
+        "text": "Só tu adicionas participantes, pelo nome."
+      },
+      "invite": {
+        "name": "Só por convite",
+        "text": "Os jogadores precisam de um link ou código de convite."
+      },
+      "open": {
+        "name": "Abertas",
+        "text": "Qualquer pessoa com o link se pode inscrever."
+      }
+    },
+    "entryKind": "Uma inscrição é",
+    "entryKindLocked": "Já há jogadores inscritos, por isso o tipo de inscrição não pode mudar.",
+    "teamMin": "Mín. de jogadores por equipa",
+    "teamMax": "Máx. de jogadores por equipa",
+    "teamMaxError": "Tem de ser pelo menos o mínimo",
+    "noLimit": "Sem limite",
+    "maxParticipants": "Máx. de inscrições",
+    "requireApproval": "Aprovar cada inscrição",
+    "requireApprovalHint": "As novas inscrições ficam em espera até as aceitares.",
+    "requireAccount": "Conta obrigatória",
+    "requireAccountHint": "Cada jogador inscreve-se com a própria conta. Adicionar nomes à mão fica desativado.",
+    "showTeamList": "Mostrar equipas com vagas",
+    "showTeamListHint": "Os jogadores podem escolher uma equipa de uma lista em vez de precisarem do link da equipa.",
+    "links": "Link de inscrição",
+    "linkHint": "Os jogadores abrem-no, entram ou criam uma conta e inscrevem-se.",
+    "closedHint": "As inscrições estão fechadas. Escolhe «Só por convite» ou «Abertas» para os jogadores se inscreverem sozinhos.",
+    "newestInvite": "Convite ativo mais recente",
+    "invites": "Códigos de convite",
+    "invitesHint": "Cada código tem o seu link. Limita quantas vezes pode ser usado, define uma validade ou desativa-o quando quiseres.",
+    "maxUses": "Máx. de utilizações",
+    "expires": "Expira",
+    "expiry": {
+      "never": "Nunca",
+      "day": "Daqui a 1 dia",
+      "week": "Daqui a 7 dias",
+      "month": "Daqui a 30 dias"
+    },
+    "newInvite": "Novo convite",
+    "noInvites": "Ainda não há códigos de convite. Cria um para obter um link de inscrição.",
+    "inviteStates": {
+      "active": "Ativo",
+      "revoked": "Desativado",
+      "expired": "Expirado",
+      "used_up": "Esgotado"
+    },
+    "used": "Usado {uses}×",
+    "usedOf": "{uses} de {max} usados",
+    "expiresOn": "expira a {date}",
+    "copyLink": "Copiar link",
+    "showQr": "Mostrar código QR",
+    "revoke": "Desativar",
+    "restore": "Voltar a ativar",
+    "linkCopied": "Link copiado",
+    "pending": "À espera de aprovação",
+    "pendingHint": "Aceita ou rejeita inscrições. Os jogadores veem a tua decisão de imediato.",
+    "noPending": "Ninguém está à espera.",
+    "approve": "Aceitar",
+    "reject": "Rejeitar",
+    "rejected": "Rejeitadas",
+    "rejectedHint": "Jogadores rejeitados não se podem inscrever outra vez. Apaga a inscrição para os deixares tentar de novo.",
+    "unreject": "Voltar a pôr em espera",
+    "states": {
+      "ready": "Pronta",
+      "incomplete": "Incompleta",
+      "pending": "Em espera",
+      "rejected": "Rejeitada"
+    },
+    "members": "{n}/{max}",
+    "membersOpen": "{n} (mín. {min})",
+    "account": "Inscrito com conta",
+    "manageMembers": "Jogadores",
+    "copyTeamLink": "Copiar link da equipa",
+    "moveTo": "Mover para",
+    "removePlayer": "Retirar da inscrição",
+    "removeLast": "Último jogador: a inscrição é apagada",
+    "accountsOnly": "Este torneio só aceita jogadores com conta própria. Partilha o link de inscrição no separador Inscrições.",
+    "goToRegistration": "Ir para as inscrições",
+    "leftOut": "1 inscrição fica de fora: à espera de aprovação ou equipa ainda incompleta. | {n} inscrições ficam de fora: à espera de aprovação ou equipa ainda incompleta.",
+    "errors": {
+      "not_signed_in": "Entra primeiro na tua conta.",
+      "not_found": "Torneio não encontrado.",
+      "registration_closed": "As inscrições estão fechadas.",
+      "invite_required": "Precisas de um código de convite.",
+      "invalid_code": "Este código de convite não é (ou já não é) válido.",
+      "already_registered": "Já estás inscrito neste torneio.",
+      "full": "O torneio está cheio.",
+      "wrong_entry_kind": "Este torneio usa outro tipo de inscrição.",
+      "name_required": "Indica um nome.",
+      "invalid_meta": "Alguns dados não são válidos.",
+      "team_not_found": "Equipa não encontrada. Verifica o link da equipa.",
+      "team_full": "Esta equipa já está completa.",
+      "team_rejected": "Esta inscrição foi rejeitada pela organização.",
+      "not_a_member": "Não fazes parte desta inscrição.",
+      "account_required": "Este torneio só aceita jogadores que se inscrevem com a própria conta."
+    }
   }
 }

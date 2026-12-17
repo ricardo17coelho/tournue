@@ -12,7 +12,8 @@
     "cancel": "Abbrechen",
     "delete": "Löschen",
     "soon": "bald",
-    "required": "Pflichtfeld"
+    "required": "Pflichtfeld",
+    "close": "Schliessen"
   },
   "home": {
     "badge": "Live-Resultate",
@@ -300,5 +301,119 @@
   "update": {
     "available": "Eine neue Version von Tournue ist verfügbar.",
     "reload": "Neu laden"
+  },
+  "registration": {
+    "tab": "Anmeldung",
+    "title": "Anmeldung",
+    "subtitle": "Spielerinnen und Spieler melden sich mit eigenem Konto an.",
+    "statusOpen": "Anmeldung ist offen",
+    "statusClosed": "Anmeldung ist nicht offen",
+    "statusHintDraft": "Sobald du die Anmeldung öffnest, können sich Spieler anmelden.",
+    "statusHintClosedMode": "Wähle zuerst «Nur mit Einladung» oder «Offen».",
+    "statusHintStarted": "Das Turnier läuft: Niemand kann sich mehr an- oder abmelden.",
+    "open": "Anmeldung öffnen",
+    "close": "Anmeldung schliessen",
+    "entries": "{n} Anmeldung | {n} Anmeldungen",
+    "entriesOf": "{n} / {max} Anmeldungen",
+    "mode": "Wer kann sich anmelden?",
+    "modes": {
+      "closed": {
+        "name": "Geschlossen",
+        "text": "Nur du fügst Teilnehmende per Name hinzu."
+      },
+      "invite": {
+        "name": "Nur mit Einladung",
+        "text": "Spieler brauchen einen Einladungslink oder -code."
+      },
+      "open": {
+        "name": "Offen",
+        "text": "Alle mit dem Anmeldelink können sich anmelden."
+      }
+    },
+    "entryKind": "Eine Anmeldung ist",
+    "entryKindLocked": "Es haben sich schon Spieler angemeldet, darum lässt sich die Art nicht mehr ändern.",
+    "teamMin": "Min. Spieler pro Team",
+    "teamMax": "Max. Spieler pro Team",
+    "teamMaxError": "Muss mindestens dem Minimum entsprechen",
+    "noLimit": "Keine Grenze",
+    "maxParticipants": "Max. Anmeldungen",
+    "requireApproval": "Jede Anmeldung bestätigen",
+    "requireApprovalHint": "Neue Anmeldungen warten, bis du sie annimmst.",
+    "requireAccount": "Konto erforderlich",
+    "requireAccountHint": "Alle melden sich mit eigenem Konto an. Namen von Hand hinzufügen ist ausgeschaltet.",
+    "showTeamList": "Teams mit freien Plätzen zeigen",
+    "showTeamListHint": "Spieler können ein Team aus einer Liste wählen, statt den Teamlink zu brauchen.",
+    "links": "Anmeldelink",
+    "linkHint": "Spieler öffnen ihn, melden sich an oder erstellen ein Konto und treten bei.",
+    "closedHint": "Die Anmeldung ist geschlossen. Wähle «Nur mit Einladung» oder «Offen», damit sich Spieler selbst anmelden können.",
+    "newestInvite": "Neueste aktive Einladung",
+    "invites": "Einladungscodes",
+    "invitesHint": "Jeder Code hat einen eigenen Link. Begrenze, wie oft er genutzt werden kann, lass ihn ablaufen oder schalte ihn jederzeit aus.",
+    "maxUses": "Max. Nutzungen",
+    "expires": "Läuft ab",
+    "expiry": {
+      "never": "Nie",
+      "day": "In 1 Tag",
+      "week": "In 7 Tagen",
+      "month": "In 30 Tagen"
+    },
+    "newInvite": "Neue Einladung",
+    "noInvites": "Noch keine Einladungscodes. Erstelle einen, um einen Anmeldelink zu erhalten.",
+    "inviteStates": {
+      "active": "Aktiv",
+      "revoked": "Ausgeschaltet",
+      "expired": "Abgelaufen",
+      "used_up": "Aufgebraucht"
+    },
+    "used": "{uses}× genutzt",
+    "usedOf": "{uses} von {max} genutzt",
+    "expiresOn": "läuft ab am {date}",
+    "copyLink": "Link kopieren",
+    "showQr": "QR-Code zeigen",
+    "revoke": "Ausschalten",
+    "restore": "Wieder einschalten",
+    "linkCopied": "Link kopiert",
+    "pending": "Warten auf Bestätigung",
+    "pendingHint": "Nimm Anmeldungen an oder lehne sie ab. Spieler sehen deinen Entscheid sofort.",
+    "noPending": "Niemand wartet.",
+    "approve": "Annehmen",
+    "reject": "Ablehnen",
+    "rejected": "Abgelehnt",
+    "rejectedHint": "Abgelehnte Spieler können sich nicht erneut anmelden. Lösche die Anmeldung, damit sie es nochmals versuchen können.",
+    "unreject": "Zurück auf wartend",
+    "states": {
+      "ready": "Bereit",
+      "incomplete": "Unvollständig",
+      "pending": "Wartend",
+      "rejected": "Abgelehnt"
+    },
+    "members": "{n}/{max}",
+    "membersOpen": "{n} (min. {min})",
+    "account": "Mit Konto angemeldet",
+    "manageMembers": "Spieler",
+    "copyTeamLink": "Teamlink kopieren",
+    "moveTo": "Verschieben nach",
+    "removePlayer": "Aus Anmeldung entfernen",
+    "removeLast": "Letzter Spieler: Die Anmeldung wird gelöscht",
+    "accountsOnly": "Dieses Turnier akzeptiert nur Spieler mit eigenem Konto. Teile den Anmeldelink aus dem Tab Anmeldung.",
+    "goToRegistration": "Zur Anmeldung",
+    "leftOut": "1 Anmeldung wird ausgelassen: wartet auf Bestätigung oder Team noch nicht vollständig. | {n} Anmeldungen werden ausgelassen: warten auf Bestätigung oder Team noch nicht vollständig.",
+    "errors": {
+      "not_signed_in": "Bitte melde dich zuerst an.",
+      "not_found": "Turnier nicht gefunden.",
+      "registration_closed": "Die Anmeldung ist geschlossen.",
+      "invite_required": "Du brauchst einen Einladungscode.",
+      "invalid_code": "Dieser Einladungscode ist nicht (mehr) gültig.",
+      "already_registered": "Du bist in diesem Turnier schon angemeldet.",
+      "full": "Das Turnier ist voll.",
+      "wrong_entry_kind": "Dieses Turnier verwendet eine andere Anmeldeart.",
+      "name_required": "Bitte gib einen Namen ein.",
+      "invalid_meta": "Einige Angaben sind ungültig.",
+      "team_not_found": "Team nicht gefunden. Prüfe den Teamlink.",
+      "team_full": "Dieses Team ist bereits vollständig.",
+      "team_rejected": "Diese Anmeldung wurde von der Turnierleitung abgelehnt.",
+      "not_a_member": "Du gehörst nicht zu dieser Anmeldung.",
+      "account_required": "Dieses Turnier akzeptiert nur Spieler, die sich mit eigenem Konto anmelden."
+    }
   }
 }

@@ -47,8 +47,19 @@
         >
           <v-tab :prepend-icon="mdiAccountGroupOutline" value="participants">
             {{ t('manage.participants') }}
-            <v-chip class="ms-2 font-weight-bold" size="x-small" variant="tonal">{{ live.participants.value.length }}</v-chip>
+            <v-chip class="ms-2 font-weight-bold" size="x-small" variant="tonal">{{ confirmedCount }}</v-chip>
+
+            <v-chip
+              v-if="pendingCount > 0"
+              class="ms-1 font-weight-bold"
+              color="accent"
+              size="x-small"
+              :title="t('registration.pending')"
+              variant="flat"
+            >+{{ pendingCount }}</v-chip>
           </v-tab>
+
+          <v-tab :prepend-icon="mdiClipboardAccountOutline" value="registration">{{ t('registration.tab') }}</v-tab>
 
           <v-tab :prepend-icon="mdiCalendarMonthOutline" value="stages">{{ t('manage.stages') }}</v-tab>
           <v-tab v-for="v in views" :key="v.stage.id" :prepend-icon="mdiScoreboardOutline" :value="v.stage.id">{{ v.stage.name }}</v-tab>
@@ -58,11 +69,28 @@
 
       <v-tabs-window v-model="tab">
         <v-tabs-window-item value="participants">
-          <ParticipantsPanel :participants="live.seeded.value" :sport="tournament.sport" :tournament-id="tournament.id" />
+          <ParticipantsPanel :live="live" :tournament="tournament" @registration="tab = 'registration'" />
+        </v-tabs-window-item>
+
+        <v-tabs-window-item value="registration">
+          <v-row>
+            <v-col cols="12" lg="6">
+              <RegistrationSettings :entries="activeCount" :kind-locked="live.members.value.length > 0" :tournament="tournament" />
+            </v-col>
+
+            <v-col cols="12" lg="6">
+              <RegistrationLinks :invites="live.invites.value" :tournament="tournament" />
+            </v-col>
+          </v-row>
         </v-tabs-window-item>
 
         <v-tabs-window-item value="stages">
-          <StagesPanel :participant-ids="live.seeded.value.map(p => p.id)" :tournament="tournament" :views="views" />
+          <StagesPanel
+            :left-out="activeCount - live.ready.value.length"
+            :participant-ids="live.ready.value.map(p => p.id)"
+            :tournament="tournament"
+            :views="views"
+          />
         </v-tabs-window-item>
 
         <v-tabs-window-item v-for="v in views" :key="v.stage.id" :value="v.stage.id">
@@ -112,12 +140,14 @@
 <script setup lang="ts">
   import type { StageFormat } from '@/engine'
   import type { MatchRow, TournamentRow } from '@/lib/database.types'
-  import { mdiAccountGroupOutline, mdiAlertOutline, mdiCalendarMonthOutline, mdiChevronDown, mdiCircle, mdiDeleteOutline, mdiGestureTap, mdiOpenInNew, mdiScoreboardOutline, mdiShareVariantOutline } from '@mdi/js'
+  import { mdiAccountGroupOutline, mdiAlertOutline, mdiCalendarMonthOutline, mdiChevronDown, mdiCircle, mdiClipboardAccountOutline, mdiDeleteOutline, mdiGestureTap, mdiOpenInNew, mdiScoreboardOutline, mdiShareVariantOutline } from '@mdi/js'
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { useRoute, useRouter } from 'vue-router'
   import LiveBadge from '@/components/LiveBadge.vue'
   import ParticipantsPanel from '@/components/ParticipantsPanel.vue'
+  import RegistrationLinks from '@/components/RegistrationLinks.vue'
+  import RegistrationSettings from '@/components/RegistrationSettings.vue'
   import ScoreDialog from '@/components/ScoreDialog.vue'
   import ShareCard from '@/components/ShareCard.vue'
   import StageDisplay from '@/components/StageDisplay.vue'
@@ -138,10 +168,14 @@
   const router = useRouter()
   const toasts = useToasts()
 
-  const live = useLiveTournament({ id: () => route.params.id })
+  const live = useLiveTournament({ id: () => route.params.id, manage: true })
   const views = useStageViews(live)
   const tournament = computed(() => live.tournament.value)
   const tab = ref('participants')
+
+  const confirmedCount = computed(() => live.participants.value.filter(p => p.registration_status === 'confirmed').length)
+  const pendingCount = computed(() => live.participants.value.filter(p => p.registration_status === 'pending').length)
+  const activeCount = computed(() => confirmedCount.value + pendingCount.value)
 
   const scoreOpen = ref(false)
   const scoreMatch = ref<MatchRow | null>(null)
