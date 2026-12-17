@@ -6,7 +6,8 @@
     "help": "Hilfe",
     "menu": "Menü",
     "language": "Sprache",
-    "account": "Konto"
+    "account": "Konto",
+    "profile": "Profil"
   },
   "common": {
     "areYouSure": "Bist du sicher?",
@@ -435,10 +436,9 @@
     "codeText": "Für dieses Turnier brauchst du eine Einladung. Der Code steht im Einladungslink oder auf dem Plakat der Turnierleitung.",
     "code": "Einladungscode",
     "continue": "Weiter",
-    "soloText": "Prüfe deinen Namen und melde dich an. Turnierleitung und Mitspielende sehen ihn im Turnier.",
+    "soloText": "Melde dich mit deinem Konto an. Alle im Turnier sehen den Namen aus deinem Profil.",
     "teamText": "Erstelle ein Team und lade deine Mitspielenden ein oder tritt einem Team mit freiem Platz bei.",
     "approvalNote": "Die Turnierleitung bestätigt jede Anmeldung.",
-    "yourName": "Dein Name",
     "teamName": "Teamname",
     "joinButton": "Anmelden",
     "joinShort": "Beitreten",
@@ -479,6 +479,16 @@
     "factEntries": "Bisher 1 Anmeldung | Bisher {n} Anmeldungen",
     "factEntriesOf": "{n} von {max} Plätzen vergeben",
     "registeredAs": "Du bist angemeldet als {name}",
-    "manage": "Anmeldung verwalten"
+    "manage": "Anmeldung verwalten",
+    "joiningAs": "Du meldest dich an als",
+    "editProfile": "Profil bearbeiten"
+  },
+  "profile": {
+    "title": "Dein Profil",
+    "name": "Dein Name",
+    "nameHint": "Turnierleitung, Mitspielende und Fans sehen diesen Namen in jedem Turnier, bei dem du mitspielst.",
+    "save": "Speichern",
+    "saved": "Profil gespeichert",
+    "back": "Zurück"
   }
 }

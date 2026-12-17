@@ -6,7 +6,8 @@
     "help": "Help",
     "menu": "Menu",
     "language": "Language",
-    "account": "Account"
+    "account": "Account",
+    "profile": "Profile"
   },
   "common": {
     "areYouSure": "Are you sure?",
@@ -435,10 +436,9 @@
     "codeText": "This tournament is invite only. The code is in the invite link or on the organiser's poster.",
     "code": "Invite code",
     "continue": "Continue",
-    "soloText": "Check your name and join. The organiser and the other players will see it in the tournament.",
+    "soloText": "Join with your account. Everyone in the tournament sees the name from your profile.",
     "teamText": "Create a team and invite your teammates, or join a team that still has a free spot.",
     "approvalNote": "The organiser confirms each entry.",
-    "yourName": "Your name",
     "teamName": "Team name",
     "joinButton": "Join",
     "joinShort": "Join",
@@ -479,6 +479,16 @@
     "factEntries": "1 entry so far | {n} entries so far",
     "factEntriesOf": "{n} of {max} places taken",
     "registeredAs": "You're registered as {name}",
-    "manage": "Manage entry"
+    "manage": "Manage entry",
+    "joiningAs": "You'll join as",
+    "editProfile": "Edit profile"
+  },
+  "profile": {
+    "title": "Your profile",
+    "name": "Your name",
+    "nameHint": "Organisers, players and fans see this name in every tournament you play in.",
+    "save": "Save",
+    "saved": "Profile saved",
+    "back": "Back"
   }
 }

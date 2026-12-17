@@ -252,3 +252,13 @@ await expectFail('internal functions are not callable', () => as('authenticated'
 const lobInfo = (await rpc(null, `select public.get_team_invite($1) j`, [lob.team_code.toLowerCase()])).j
 assert(lobInfo.name === 'Lob' && lobInfo.tournament_slug === pad.slug && lobInfo.max_members === 2 && lobInfo.members.length === 1, 'team preview from a team code')
 assert((await rpc(null, `select public.get_team_invite('NOPENOPE') j`)).j === null, 'unknown team code: no preview')
+
+// Profile name is the player's name everywhere
+await as('authenticated', U3, `update public.profiles set display_name = 'Carlsen' where id = $1`, [U3])
+const soloName = (await db.query(`select p.name, m.display_name from public.participant_members m join public.participants p on p.id = m.participant_id where m.user_id = $1 and m.tournament_id = $2`, [U3, solo.id])).rows[0]
+assert(soloName.name === 'Carlsen' && soloName.display_name === 'Carlsen', 'profile rename updates solo entry and member name')
+await as('authenticated', U4, `update public.profiles set display_name = 'Lobster' where id = $1`, [U4])
+const teamRow = (await db.query(`select p.name, m.display_name from public.participant_members m join public.participants p on p.id = m.participant_id where m.user_id = $1 and m.tournament_id = $2`, [U4, pad.id])).rows[0]
+assert(teamRow.name === 'Lob' && teamRow.display_name === 'Lobster', 'profile rename keeps the team name, updates the member name')
+const hijack = await as('authenticated', U2, `update public.profiles set display_name = 'Hacked' where id = $1 returning id`, [U3])
+assert(hijack.rows.length === 0, 'players cannot rename someone else')

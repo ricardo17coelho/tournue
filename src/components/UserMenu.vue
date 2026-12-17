@@ -25,6 +25,8 @@
 
       <v-divider class="mb-1" />
 
+      <v-list-item :prepend-icon="mdiAccountEditOutline" :title="t('nav.profile')" to="/profile" />
+
       <v-menu location="start top" offset="4" open-on-hover submenu>
         <template #activator="{ props: sub }">
           <v-list-item
@@ -79,7 +81,7 @@
 
 <script setup lang="ts">
   import type { ThemeMode } from '@/lib/theme'
-  import { mdiChevronRight, mdiLogout, mdiThemeLightDark, mdiWeatherNight, mdiWeatherSunny, mdiWeb } from '@mdi/js'
+  import { mdiAccountEditOutline, mdiChevronRight, mdiLogout, mdiThemeLightDark, mdiWeatherNight, mdiWeatherSunny, mdiWeb } from '@mdi/js'
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { useRouter } from 'vue-router'

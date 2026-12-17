@@ -6,7 +6,8 @@
     "help": "Ajuda",
     "menu": "Menu",
     "language": "Idioma",
-    "account": "Conta"
+    "account": "Conta",
+    "profile": "Perfil"
   },
   "common": {
     "areYouSure": "Tens a certeza?",
@@ -435,10 +436,9 @@
     "codeText": "Este torneio é só por convite. O código está no link de convite ou no cartaz da organização.",
     "code": "Código de convite",
     "continue": "Continuar",
-    "soloText": "Confirma o teu nome e inscreve-te. A organização e os outros jogadores vão vê-lo no torneio.",
+    "soloText": "Inscreve-te com a tua conta. Todos no torneio veem o nome do teu perfil.",
     "teamText": "Cria uma equipa e convida os teus colegas, ou junta-te a uma equipa que ainda tenha vaga.",
     "approvalNote": "A organização confirma cada inscrição.",
-    "yourName": "O teu nome",
     "teamName": "Nome da equipa",
     "joinButton": "Inscrever-me",
     "joinShort": "Entrar",
@@ -479,6 +479,16 @@
     "factEntries": "1 inscrição até agora | {n} inscrições até agora",
     "factEntriesOf": "{n} de {max} vagas ocupadas",
     "registeredAs": "Estás inscrito como {name}",
-    "manage": "Gerir inscrição"
+    "manage": "Gerir inscrição",
+    "joiningAs": "Vais inscrever-te como",
+    "editProfile": "Editar perfil"
+  },
+  "profile": {
+    "title": "O teu perfil",
+    "name": "O teu nome",
+    "nameHint": "A organização, os jogadores e os adeptos veem este nome em todos os torneios em que jogas.",
+    "save": "Guardar",
+    "saved": "Perfil guardado",
+    "back": "Voltar"
   }
 }

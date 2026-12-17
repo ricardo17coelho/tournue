@@ -66,8 +66,7 @@
 
             <v-expand-transition>
               <div v-if="editing" class="mb-4">
-                <v-text-field v-model="form.name" class="mb-3" :label="isTeam ? t('join.teamName') : t('join.yourName')" />
-                <v-text-field v-if="isTeam" v-model="form.displayName" class="mb-3" :label="t('join.yourName')" />
+                <v-text-field v-if="isTeam" v-model="form.name" class="mb-3" :label="t('join.teamName')" />
                 <MetaFields v-if="showMeta" v-model:gamertag="form.gamertag" v-model:platform="form.platform" />
               </div>
             </v-expand-transition>
@@ -83,7 +82,7 @@
                   @click="saveEdit"
                 >{{ t('join.save') }}</v-btn>
 
-                <v-btn v-else :prepend-icon="mdiPencilOutline" variant="tonal" @click="startEdit">{{ t('join.edit') }}</v-btn>
+                <v-btn v-else-if="canEdit" :prepend-icon="mdiPencilOutline" variant="tonal" @click="startEdit">{{ t('join.edit') }}</v-btn>
               </template>
 
               <v-btn :append-icon="mdiArrowRight" color="primary" :to="`/t/${slug}`" :variant="editing ? 'text' : 'flat'">{{ t('join.viewTournament') }}</v-btn>
@@ -202,7 +201,7 @@
             <v-alert v-else-if="invitedFull" class="mb-4" type="warning" variant="tonal">{{ t('registration.errors.team_full') }}</v-alert>
 
             <template v-else>
-              <v-text-field v-model="form.displayName" class="mb-4" :label="t('join.yourName')" />
+              <JoiningAs :account-name="accountName" class="mb-4" />
 
               <v-btn
                 color="primary"
@@ -210,7 +209,7 @@
                 :prepend-icon="mdiAccountPlusOutline"
                 size="large"
                 variant="flat"
-                @click="run(() => joinTeam({ teamCode, displayName: form.displayName }))"
+                @click="run(() => joinTeam({ teamCode }))"
               >{{ t('join.joinTeam', { team: invitedTeam.name }) }}</v-btn>
             </template>
           </div>
@@ -232,7 +231,7 @@
               <v-alert v-if="reg.full" type="warning" variant="tonal">{{ t('registration.errors.full') }}</v-alert>
 
               <template v-else>
-                <v-text-field v-model="form.name" class="mb-3" :label="t('join.yourName')" />
+                <JoiningAs :account-name="accountName" class="mb-4" />
                 <MetaFields v-if="showMeta" v-model:gamertag="form.gamertag" v-model:platform="form.platform" />
 
                 <v-btn
@@ -242,7 +241,7 @@
                   :prepend-icon="mdiAccountPlusOutline"
                   size="large"
                   variant="flat"
-                  @click="run(() => joinTournament(slug, { code, name: form.name, meta: meta() }))"
+                  @click="run(() => joinTournament(slug, { code, meta: meta() }))"
                 >{{ t('join.joinButton') }}</v-btn>
               </template>
             </template>
@@ -266,7 +265,7 @@
 
                 <template v-else>
                   <v-text-field v-model="form.name" class="mb-3" :label="t('join.teamName')" />
-                  <v-text-field v-model="form.displayName" class="mb-3" :label="t('join.yourName')" />
+                  <JoiningAs :account-name="accountName" class="mb-4" />
 
                   <v-btn
                     color="primary"
@@ -275,7 +274,7 @@
                     :prepend-icon="mdiAccountGroupOutline"
                     size="large"
                     variant="flat"
-                    @click="run(() => createTeam(slug, { teamName: form.name, code, displayName: form.displayName }))"
+                    @click="run(() => createTeam(slug, { teamName: form.name, code }))"
                   >{{ t('join.createTeamButton') }}</v-btn>
 
                   <p class="text-body-medium text-medium-emphasis mt-4">{{ t('join.createTeamHint') }}</p>
@@ -283,7 +282,7 @@
               </template>
 
               <template v-else>
-                <v-text-field v-model="form.displayName" class="mb-3" :label="t('join.yourName')" />
+                <JoiningAs :account-name="accountName" class="mb-3" />
 
                 <div v-for="team in teams" :key="team.participant_id" class="d-flex align-center ga-3 py-3 border-t">
                   <TeamAvatar :names="[team.name]" :size="36" />
@@ -297,7 +296,7 @@
                     color="primary"
                     :loading="busy"
                     variant="tonal"
-                    @click="run(() => joinTeam({ participantId: team.participant_id, code, displayName: form.displayName }))"
+                    @click="run(() => joinTeam({ participantId: team.participant_id, code }))"
                   >{{ t('join.joinShort') }}</v-btn>
                 </div>
               </template>
@@ -361,6 +360,7 @@
   import { computed, onScopeDispose, reactive, ref, watch } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { useRoute, useRouter } from 'vue-router'
+  import JoiningAs from '@/components/JoiningAs.vue'
   import MetaFields from '@/components/MetaFields.vue'
   import QrLink from '@/components/QrLink.vue'
   import TeamAvatar from '@/components/TeamAvatar.vue'
@@ -400,7 +400,7 @@
   const confirmLeave = ref(false)
   const codeInput = ref(code.value)
   const teamMode = ref<'create' | 'pick'>('create')
-  const form = reactive({ name: '', displayName: '', gamertag: '', platform: null as string | null })
+  const form = reactive({ name: '', gamertag: '', platform: null as string | null })
 
   const reg = computed(() => info.value!.registration)
   const entry = computed(() => info.value?.my_entry ?? null)
@@ -410,6 +410,8 @@
   const bounds = computed(() => ({ min: reg.value.min_members, max: reg.value.max_members }))
   const teamFull = computed(() => !!entry.value && isFull(entry.value.members.length, bounds.value))
   const invitedFull = computed(() => !!invitedTeam.value && isFull(invitedTeam.value.members.length, { min: invitedTeam.value.min_members, max: invitedTeam.value.max_members }))
+  /** Something to edit: the team name, or the gamer tag of a solo online entry. */
+  const canEdit = computed(() => isTeam.value || showMeta.value)
   const canChange = computed(() => !!entry.value && entry.value.status !== 'rejected'
     && (info.value?.tournament.status === 'draft' || info.value?.tournament.status === 'registration'))
 
@@ -499,15 +501,12 @@
     }
   }
 
-  // Prefill names once we know who is signed in
-  watch(() => auth.user?.id, async uid => {
-    if (uid) {
-      const name = await myDisplayName(uid).catch(() => '')
-      form.displayName ||= name
-      if (!isTeam.value) {
-        form.name ||= name
-      }
-    }
+  // The name from the player's account: joining uses it unless they change it
+  const accountName = ref('')
+  watch(() => auth.user, async user => {
+    accountName.value = user
+      ? (await myDisplayName(user.id).catch(() => '')) || (user.email?.split('@', 1)[0] ?? '')
+      : ''
   }, { immediate: true })
 
   watch([slug, code, teamCode, () => auth.user?.id], load, { immediate: true })
@@ -550,17 +549,15 @@
   }
 
   function startEdit () {
-    const e = entry.value!
-    form.name = e.name
-    form.displayName = e.members.find(m => m.user_id === auth.user?.id)?.display_name ?? form.displayName
+    form.name = entry.value!.name
     editing.value = true
   }
 
   async function saveEdit () {
     busy.value = true
+    // Player names come from the profile; here only the team name and game details
     const ok = await toasts.guard(() => updateMyEntry(entry.value!.participant_id, {
-      name: form.name,
-      displayName: isTeam.value ? form.displayName : form.name,
+      name: isTeam.value ? form.name : undefined,
       meta: showMeta.value ? meta() : undefined,
     }).then(() => true), t('join.saved'))
     busy.value = false
