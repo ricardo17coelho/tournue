@@ -536,7 +536,11 @@ const en: HelpContent = {
           id: 'language-theme',
           title: 'Language and theme',
           blocks: [
-            { type: 'p', text: 'In the top bar: the **globe** switches the language (English, Deutsch, Português) and the **sun/moon** switches between *System*, *Light* and *Dark*. *System* follows your device setting. Both choices are remembered on your device.' },
+            { type: 'p', text: 'Choose the language (English, Deutsch, Português) and the theme (*System*, *Light* or *Dark*). *System* follows your device setting. Both choices are remembered on your device.' },
+            { type: 'list', items: [
+              '**Signed in**: click your avatar (top right) and open *Theme* or *Language*.',
+              '**Not signed in**: on a computer, use the **sun/moon** (theme) and the **globe** (language) in the top bar; on a phone, open the menu (☰).',
+            ] },
           ],
         },
         {

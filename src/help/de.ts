@@ -536,7 +536,11 @@ const de: HelpContent = {
           id: 'language-theme',
           title: 'Sprache und Design',
           blocks: [
-            { type: 'p', text: 'In der oberen Leiste: Die **Weltkugel** wechselt die Sprache (English, Deutsch, Português) und **Sonne/Mond** wechselt zwischen *System*, *Hell* und *Dunkel*. *System* folgt der Einstellung deines Geräts. Beides wird auf deinem Gerät gespeichert.' },
+            { type: 'p', text: 'Wähle die Sprache (English, Deutsch, Português) und das Design (*System*, *Hell* oder *Dunkel*). *System* folgt der Einstellung deines Geräts. Beides wird auf deinem Gerät gespeichert.' },
+            { type: 'list', items: [
+              '**Angemeldet**: Klicke auf dein Profilbild (oben rechts) und öffne *Design* oder *Sprache*.',
+              '**Nicht angemeldet**: Am Computer findest du **Sonne/Mond** (Design) und die **Weltkugel** (Sprache) in der oberen Leiste; auf dem Handy öffnest du das Menü (☰).',
+            ] },
           ],
         },
         {

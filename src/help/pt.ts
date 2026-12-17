@@ -536,7 +536,11 @@ const pt: HelpContent = {
           id: 'language-theme',
           title: 'Idioma e tema',
           blocks: [
-            { type: 'p', text: 'Na barra de cima: o **globo** muda o idioma (English, Deutsch, Português) e o **sol/lua** alterna entre *Sistema*, *Claro* e *Escuro*. *Sistema* segue a definição do teu dispositivo. As duas escolhas ficam guardadas no teu dispositivo.' },
+            { type: 'p', text: 'Escolhe o idioma (English, Deutsch, Português) e o tema (*Sistema*, *Claro* ou *Escuro*). *Sistema* segue a definição do teu dispositivo. As duas escolhas ficam guardadas no teu dispositivo.' },
+            { type: 'list', items: [
+              '**Com sessão iniciada**: clica no teu avatar (canto superior direito) e abre *Tema* ou *Idioma*.',
+              '**Sem sessão iniciada**: no computador, usa o **sol/lua** (tema) e o **globo** (idioma) na barra de cima; no telemóvel, abre o menu (☰).',
+            ] },
           ],
         },
         {
