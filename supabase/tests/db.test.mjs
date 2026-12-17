@@ -122,3 +122,128 @@ assert(kick.rows.length === 0, 'admin cannot remove the owner')
 
 const pub = await db.query(`select tablename from pg_publication_tables where pubname='supabase_realtime' order by 1`)
 console.log('✓ realtime tables:', pub.rows.map(r => r.tablename).join(', '))
+
+// ---------------------------------------------------------------------------
+// Registration: invites, approval, require accounts, teams
+// ---------------------------------------------------------------------------
+const [U3, U4, U5, U6] = ['3', '4', '5', '6'].map(d => `${d.repeat(8)}-${d.repeat(4)}-${d.repeat(4)}-${d.repeat(4)}-${d.repeat(12)}`)
+await db.exec(`insert into auth.users (id, email) values ('${U3}', 'p3@example.com'), ('${U4}', 'p4@example.com'), ('${U5}', 'p5@example.com'), ('${U6}', 'p6@example.com')`)
+
+async function expectError (label, key, fn) {
+  try {
+    await fn()
+  } catch (error) {
+    const ok = error.message === key
+    console.log(ok ? '✓' : '✗', `${label} (${error.message})`)
+    if (!ok) {
+      process.exitCode = 1
+    }
+    return
+  }
+  console.log('✗ expected error:', label)
+  process.exitCode = 1
+}
+const rpc = (uid, sql, params) => as(uid ? 'authenticated' : 'anon', uid, sql, params).then(r => r.rows[0])
+
+// Solo tournament, invite only, max 3 entries, accounts required
+const solo = (await as('authenticated', U1, `
+  insert into public.tournaments (name, sport, status, registration_mode, max_participants, require_account)
+  values ('Chess', 'chess', 'registration', 'invite', 3, true) returning id, slug`)).rows[0]
+
+const info = (await rpc(null, `select public.get_join_info($1) j`, [solo.slug])).j
+assert(info.reason === 'invite_required' && info.registration.entry_kind === 'player' && info.my_entry === null, 'join info for anon: invite required')
+await expectError('join without code', 'invite_required', () => rpc(U2, `select public.join_tournament($1)`, [solo.slug]))
+await expectError('join with wrong code', 'invalid_code', () => rpc(U2, `select public.join_tournament($1, 'NOPE')`, [solo.slug]))
+await expectError('anon cannot join', 'not_signed_in', () => rpc(null, `select public.join_tournament($1, 'NOPE')`, [solo.slug]).catch(error => {
+  // anon has no execute grant at all: treat permission denied as the same outcome
+  throw new Error(error.code === '42501' ? 'not_signed_in' : error.message)
+}))
+
+const inv = (await as('authenticated', U1, `insert into public.tournament_invites (tournament_id, max_uses) values ($1, 2) returning code`, [solo.id])).rows[0]
+assert(/^[A-HJKMNP-Z2-9]{10}$/.test(inv.code), `invite code format (${inv.code})`)
+const peek = await as('authenticated', U2, `select code from public.tournament_invites where tournament_id = $1`, [solo.id])
+assert(peek.rows.length === 0, 'players cannot read invite codes')
+const infoCode = (await rpc(U2, `select public.get_join_info($1, $2) j`, [solo.slug, inv.code.toLowerCase()])).j
+assert(infoCode.code_valid === true && infoCode.reason === null, 'join info accepts a valid code (case-insensitive)')
+
+const p2 = (await rpc(U2, `select public.join_tournament($1, $2) id`, [solo.slug, inv.code.toLowerCase()])).id
+const p2row = (await db.query(`select name, registration_status, kind from public.participants where id = $1`, [p2])).rows[0]
+assert(p2row.name === 'other' && p2row.registration_status === 'confirmed' && p2row.kind === 'player', 'player joined with profile name, confirmed')
+await expectError('join twice', 'already_registered', () => rpc(U2, `select public.join_tournament($1, $2)`, [solo.slug, inv.code]))
+await rpc(U3, `select public.join_tournament($1, $2, 'Magnus')`, [solo.slug, inv.code])
+await expectError('invite used up (max_uses)', 'invalid_code', () => rpc(U4, `select public.join_tournament($1, $2)`, [solo.slug, inv.code]))
+const inv2 = (await as('authenticated', U1, `insert into public.tournament_invites (tournament_id) values ($1) returning code`, [solo.id])).rows[0]
+await rpc(U4, `select public.join_tournament($1, $2)`, [solo.slug, inv2.code])
+await expectError('tournament full', 'full', () => rpc(U5, `select public.join_tournament($1, $2)`, [solo.slug, inv2.code]))
+await expectError('organiser cannot add name-only entries when accounts are required', 'account_required',
+  () => as('authenticated', U1, `insert into public.participants (tournament_id, name) values ($1, 'Ghost')`, [solo.id]))
+
+// Approval: pending entries are hidden from the public
+await as('authenticated', U1, `update public.tournaments set max_participants = null, require_approval = true where id = $1`, [solo.id])
+const p5 = (await rpc(U5, `select public.join_tournament($1, $2) id`, [solo.slug, inv2.code])).id
+const seen = async uid => (await as(uid ? 'authenticated' : 'anon', uid, `select count(*)::int n from public.participants where id = $1`, [p5])).rows[0].n
+assert(await seen(null) === 0 && await seen(U2) === 0, 'pending entry hidden from public and other players')
+assert(await seen(U5) === 1 && await seen(U1) === 1, 'pending entry visible to its player and the organiser')
+await as('authenticated', U1, `update public.participants set registration_status = 'confirmed' where id = $1`, [p5])
+assert(await seen(null) === 1, 'approved entry is public')
+
+// Players edit and leave their own entry
+await rpc(U2, `select public.update_my_entry($1, 'Hikaru', '{"rating": 2800}')`, [p2])
+const renamed = (await db.query(`select name, meta from public.participants where id = $1`, [p2])).rows[0]
+assert(renamed.name === 'Hikaru' && renamed.meta.rating === 2800, 'player renames their entry')
+await expectError('cannot edit someone else\'s entry', 'not_a_member', () => rpc(U3, `select public.update_my_entry($1, 'Hacked')`, [p2]))
+await rpc(U5, `select public.leave_entry($1)`, [solo.id])
+assert((await db.query(`select count(*)::int n from public.participants where id = $1`, [p5])).rows[0].n === 0, 'solo entry deleted when its player leaves')
+
+// Once the tournament is live nobody joins or leaves
+await as('authenticated', U1, `update public.tournaments set status = 'live' where id = $1`, [solo.id])
+await expectError('join after start', 'registration_closed', () => rpc(U6, `select public.join_tournament($1, $2)`, [solo.slug, inv2.code]))
+await expectError('leave after start', 'registration_closed', () => rpc(U2, `select public.leave_entry($1)`, [solo.id]))
+
+// Private tournament: hidden without a code, visible to its players
+await as('authenticated', U1, `update public.tournaments set visibility = 'private' where id = $1`, [solo.id])
+assert((await rpc(null, `select public.get_join_info($1) j`, [solo.slug])).j === null, 'private tournament: no join info without code')
+assert((await rpc(U6, `select public.get_join_info($1, $2) j`, [solo.slug, inv2.code])).j?.tournament.name === 'Chess', 'private tournament: join info with valid code')
+assert((await as('authenticated', U3, `select count(*)::int n from public.tournaments where id = $1`, [solo.id])).rows[0].n === 1, 'private tournament visible to its players')
+
+// Pairs, open registration
+const pad = (await as('authenticated', U1, `
+  insert into public.tournaments (name, sport, status, registration_mode, entry_kind)
+  values ('Padel', 'padel', 'registration', 'open', 'pair') returning id, slug`)).rows[0]
+await expectError('solo join in a pair tournament', 'wrong_entry_kind', () => rpc(U2, `select public.join_tournament($1)`, [pad.slug]))
+await expectError('team needs a name', 'name_required', () => rpc(U2, `select public.create_team($1, '  ')`, [pad.slug]))
+const smash = (await rpc(U2, `select public.create_team($1, 'Smash') r`, [pad.slug])).r
+assert(/^[A-HJKMNP-Z2-9]{10}$/.test(smash.team_code), 'team created with a team code')
+const codeFor = async uid => (await as('authenticated', uid, `select code from public.participant_codes where participant_id = $1`, [smash.participant_id])).rows.length
+assert(await codeFor(U2) === 1 && await codeFor(U1) === 1 && await codeFor(U3) === 0, 'team code visible to members and organisers only')
+await rpc(U3, `select public.join_team($1)`, [smash.team_code.toLowerCase()])
+await expectError('pair already complete', 'team_full', () => rpc(U4, `select public.join_team($1)`, [smash.team_code]))
+await expectError('unknown team code', 'team_not_found', () => rpc(U4, `select public.join_team('ZZZZZZZZZZ')`))
+const lob = (await rpc(U4, `select public.create_team($1, 'Lob') r`, [pad.slug])).r
+await expectError('picking a team needs the team list', 'team_not_found', () => rpc(U5, `select public.join_team(participant_id => $1)`, [lob.participant_id]))
+await as('authenticated', U1, `update public.tournaments set show_team_list = true where id = $1`, [pad.id])
+const teams = (await rpc(U5, `select public.get_join_info($1) j`, [pad.slug])).j.teams
+assert(teams.length === 1 && teams[0].name === 'Lob' && teams[0].members === 1, 'team list shows teams with free spots only')
+await rpc(U5, `select public.join_team(participant_id => $1)`, [lob.participant_id])
+const mine = (await rpc(U5, `select public.get_join_info($1) j`, [pad.slug])).j.my_entry
+assert(mine.name === 'Lob' && mine.members.length === 2 && mine.team_code === lob.team_code, 'my entry lists teammates and team code')
+
+// Leaving: entry survives until the last member leaves
+await rpc(U3, `select public.leave_entry($1)`, [pad.id])
+assert((await db.query(`select count(*)::int n from public.participant_members where participant_id = $1`, [smash.participant_id])).rows[0].n === 1, 'team keeps its other member')
+await rpc(U2, `select public.leave_entry($1)`, [pad.id])
+assert((await db.query(`select count(*)::int n from public.participants where id = $1`, [smash.participant_id])).rows[0].n === 0, 'team deleted with its last member')
+
+// Rejected teams: hidden, cannot be joined or left
+const drop = (await rpc(U6, `select public.create_team($1, 'Drop') r`, [pad.slug])).r
+await as('authenticated', U1, `update public.participants set registration_status = 'rejected' where id = $1`, [drop.participant_id])
+await expectError('cannot join a rejected team', 'team_rejected', () => rpc(U2, `select public.join_team($1)`, [drop.team_code]))
+await expectError('cannot leave a rejected team', 'team_rejected', () => rpc(U6, `select public.leave_entry($1)`, [pad.id]))
+
+// Organisers move players between teams; players cannot
+const moved = await as('authenticated', U1, `update public.participant_members set participant_id = $1 where user_id = $2 and tournament_id = $3 returning user_id`, [drop.participant_id, U5, pad.id])
+assert(moved.rows.length === 1, 'organiser moves a player to another team')
+const sneaky = await as('authenticated', U5, `update public.participant_members set participant_id = $1 where user_id = $2 returning user_id`, [lob.participant_id, U5])
+assert(sneaky.rows.length === 0, 'players cannot move themselves between teams')
+await expectFail('players cannot insert member rows directly', () => as('authenticated', U2, `insert into public.participant_members (participant_id, tournament_id, user_id, display_name) values ($1, $2, $3, 'x')`, [lob.participant_id, pad.id, U2]))
+await expectFail('internal functions are not callable', () => as('authenticated', U2, `select public.registration_target($1, null, 'skip')`, [pad.id]))
