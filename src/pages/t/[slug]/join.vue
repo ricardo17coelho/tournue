@@ -251,12 +251,11 @@
               <v-btn-toggle
                 v-if="teams.length > 0"
                 v-model="teamMode"
-                class="mb-5"
+                class="t-segmented bg-surface border rounded-lg pa-1 mb-5"
                 color="primary"
                 density="comfortable"
-                divided
                 mandatory
-                variant="outlined"
+                variant="text"
               >
                 <v-btn :prepend-icon="mdiPlus" value="create">{{ t('join.createTeam') }}</v-btn>
                 <v-btn :prepend-icon="mdiAccountMultiplePlusOutline" value="pick">{{ t('join.pickTeam') }}</v-btn>

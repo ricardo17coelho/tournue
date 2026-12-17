@@ -44,6 +44,13 @@ body { -webkit-font-smoothing: antialiased; }
 .t-tabs { height: auto !important; }
 .t-tabs .v-tab--selected { background: rgba(var(--v-theme-primary), 0.12); }
 
+/* Segmented toggle, same look as .t-tabs:
+   <v-btn-toggle class="t-segmented bg-surface border rounded-lg pa-1" color="primary" variant="text"> */
+.t-segmented { height: auto; gap: 4px; }
+.t-segmented > .v-btn { height: 44px; border-radius: 6px; color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity)); }
+.t-segmented > .v-btn.v-btn--active { background: rgba(var(--v-theme-primary), 0.12); color: rgb(var(--v-theme-primary)); }
+.t-segmented > .v-btn.v-btn--active > .v-btn__overlay { opacity: 0; }
+
 /* Horizontal snap scroller (mobile "live now") */
 .t-scroller { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 1fr); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
 .t-scroller > * { scroll-snap-align: start; }

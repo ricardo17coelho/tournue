@@ -47,12 +47,11 @@
           <v-btn-toggle
             v-if="needsWinner"
             v-model="winner"
-            class="mt-4 d-flex"
+            class="t-segmented bg-surface border rounded-lg pa-1 mt-4 d-flex"
             color="primary"
             density="comfortable"
-            divided
             mandatory
-            variant="outlined"
+            variant="text"
           >
             <v-btn class="flex-1-1" value="home">{{ t('score.winner', { name: homeName }) }}</v-btn>
             <v-btn class="flex-1-1" value="away">{{ t('score.winner', { name: awayName }) }}</v-btn>
@@ -101,11 +100,10 @@
         <v-btn-toggle
           v-else
           v-model="winner"
-          class="d-flex"
+          class="t-segmented bg-surface border rounded-lg pa-1 d-flex"
           color="primary"
-          divided
           mandatory
-          variant="outlined"
+          variant="text"
         >
           <v-btn class="flex-1-1" value="home">{{ homeName }}</v-btn>
           <v-btn v-if="rules.sport.allowDraw" class="flex-1-1" value="draw">{{ t('score.draw') }}</v-btn>

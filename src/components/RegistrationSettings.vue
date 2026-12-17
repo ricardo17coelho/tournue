@@ -74,14 +74,13 @@
     <div class="text-title-small font-weight-bold mb-3">{{ t('registration.entryKind') }}</div>
 
     <v-btn-toggle
-      class="mb-2"
+      class="t-segmented bg-surface border rounded-lg pa-1 mb-2"
       color="primary"
       density="comfortable"
       :disabled="kindLocked"
-      divided
       mandatory
       :model-value="tournament.entry_kind"
-      variant="outlined"
+      variant="text"
       @update:model-value="save({ entry_kind: $event })"
     >
       <v-btn v-for="k in kinds" :key="k" :value="k">{{ t(`participants.kinds.${k}`) }}</v-btn>

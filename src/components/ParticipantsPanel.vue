@@ -20,12 +20,11 @@
         <v-btn-toggle
           v-if="kindItems.length > 1"
           v-model="kind"
-          class="mb-4"
+          class="t-segmented bg-surface border rounded-lg pa-1 mb-4"
           color="primary"
           density="comfortable"
-          divided
           mandatory
-          variant="outlined"
+          variant="text"
         >
           <v-btn v-for="k in kindItems" :key="k.value" :value="k.value">{{ k.title }}</v-btn>
         </v-btn-toggle>
