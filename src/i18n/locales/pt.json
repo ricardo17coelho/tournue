@@ -489,6 +489,26 @@
     "nameHint": "A organização, os jogadores e os adeptos veem este nome em todos os torneios em que jogas.",
     "save": "Guardar",
     "saved": "Perfil guardado",
-    "back": "Voltar"
+    "back": "Voltar",
+    "uploadPhoto": "Carregar foto",
+    "changePhoto": "Mudar foto",
+    "removePhoto": "Remover",
+    "photoSaved": "Foto guardada",
+    "photoRemoved": "Foto removida",
+    "emailTitle": "Endereço de email",
+    "emailText": "Inicias sessão com {email}.",
+    "newEmail": "Novo endereço de email",
+    "emailInvalid": "Introduz um endereço de email válido",
+    "changeEmail": "Mudar email",
+    "emailSent": "Vê as duas caixas de correio: confirma a alteração a partir do endereço antigo e do novo.",
+    "emailPending": "À espera da confirmação de {email}. Clica nas ligações dos emails que enviámos.",
+    "passwordTitle": "Palavra-passe",
+    "passwordText": "Define uma palavra-passe para iniciar sessão sem ligação por email, ou muda a que tens.",
+    "newPassword": "Nova palavra-passe",
+    "repeatPassword": "Repetir palavra-passe",
+    "passwordShort": "Pelo menos {n} caracteres",
+    "passwordMismatch": "As palavras-passe não coincidem",
+    "changePassword": "Guardar palavra-passe",
+    "passwordSaved": "Palavra-passe guardada"
   }
 }

@@ -1,6 +1,7 @@
 import type { Session, User } from '@supabase/supabase-js'
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
+import { accountAvatar } from '@/lib/avatars'
 import { supabase } from '@/lib/supabase'
 
 export const useAuthStore = defineStore('auth', () => {
@@ -8,6 +9,12 @@ export const useAuthStore = defineStore('auth', () => {
   const ready = ref(false)
   const user = computed<User | null>(() => session.value?.user ?? null)
   const isSignedIn = computed(() => user.value !== null)
+  /** Name shown for the signed-in user: profile name, else the start of the email */
+  const displayName = computed<string>(() => {
+    const meta = user.value?.user_metadata ?? {}
+    return meta.display_name || meta.full_name || meta.name || user.value?.email?.split('@', 1)[0] || ''
+  })
+  const avatarUrl = computed(() => accountAvatar(user.value?.user_metadata))
 
   let readyPromise: Promise<void> | null = null
 
@@ -57,5 +64,5 @@ export const useAuthStore = defineStore('auth', () => {
     await supabase.auth.signOut()
   }
 
-  return { session, user, ready, isSignedIn, init, signInWithMagicLink, signInWithPassword, signUp, signOut }
+  return { session, user, ready, isSignedIn, displayName, avatarUrl, init, signInWithMagicLink, signInWithPassword, signUp, signOut }
 })

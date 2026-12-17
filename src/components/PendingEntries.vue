@@ -12,7 +12,7 @@
     <div v-if="pending.length === 0" class="px-4 pb-4 text-body-medium text-medium-emphasis">{{ t('registration.noPending') }}</div>
 
     <div v-for="p in pending" :key="p.id" class="d-flex flex-wrap align-center ga-3 px-4 py-3 border-t">
-      <TeamAvatar :names="[p.name]" :size="32" />
+      <TeamAvatar :names="[p.name]" :size="32" :urls="[p.avatar_url]" />
 
       <v-sheet class="flex-1-1-0 overflow-hidden bg-transparent" min-width="140">
         <div class="font-weight-medium text-truncate">{{ p.name }}</div>
@@ -45,7 +45,7 @@
       </div>
 
       <div v-for="p in rejected" :key="p.id" class="d-flex align-center ga-3 px-4 py-2">
-        <TeamAvatar class="opacity-60" :names="[p.name]" :size="28" />
+        <TeamAvatar class="opacity-60" :names="[p.name]" :size="28" :urls="[p.avatar_url]" />
         <div class="flex-1-1-0 text-truncate text-medium-emphasis text-decoration-line-through">{{ p.name }}</div>
 
         <v-btn

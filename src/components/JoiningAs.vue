@@ -1,6 +1,6 @@
 <template>
   <div class="d-flex align-center ga-3 border rounded-lg pa-3">
-    <TeamAvatar :names="[accountName || '?']" :size="40" />
+    <UserAvatar :name="accountName" :size="40" :url="auth.avatarUrl" />
 
     <div class="flex-1-1-0 overflow-hidden">
       <div class="text-body-small text-medium-emphasis">{{ t('join.joiningAs') }}</div>
@@ -20,10 +20,12 @@
   import { mdiAccountEditOutline } from '@mdi/js'
   import { useI18n } from 'vue-i18n'
   import { useRoute } from 'vue-router'
-  import TeamAvatar from './TeamAvatar.vue'
+  import { useAuthStore } from '@/stores/auth'
+  import UserAvatar from './UserAvatar.vue'
 
   /** Players always play under the name from their profile. */
   defineProps<{ accountName: string }>()
   const { t } = useI18n()
   const route = useRoute()
+  const auth = useAuthStore()
 </script>

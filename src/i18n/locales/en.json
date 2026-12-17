@@ -489,6 +489,26 @@
     "nameHint": "Organisers, players and fans see this name in every tournament you play in.",
     "save": "Save",
     "saved": "Profile saved",
-    "back": "Back"
+    "back": "Back",
+    "uploadPhoto": "Upload photo",
+    "changePhoto": "Change photo",
+    "removePhoto": "Remove",
+    "photoSaved": "Photo saved",
+    "photoRemoved": "Photo removed",
+    "emailTitle": "Email address",
+    "emailText": "You sign in with {email}.",
+    "newEmail": "New email address",
+    "emailInvalid": "Enter a valid email address",
+    "changeEmail": "Change email",
+    "emailSent": "Check both inboxes: confirm the change from your old and your new address.",
+    "emailPending": "Waiting for confirmation of {email}. Click the links in the emails we sent.",
+    "passwordTitle": "Password",
+    "passwordText": "Set a password to sign in without an email link, or change the one you have.",
+    "newPassword": "New password",
+    "repeatPassword": "Repeat password",
+    "passwordShort": "At least {n} characters",
+    "passwordMismatch": "The passwords do not match",
+    "changePassword": "Save password",
+    "passwordSaved": "Password saved"
   }
 }

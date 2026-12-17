@@ -6,14 +6,14 @@
 
         <div class="d-flex align-center ga-3">
           <div class="d-flex flex-column align-center ga-2 flex-1-1-0 overflow-hidden text-center">
-            <TeamAvatar :names="match.home_ids.map(id => nameOf([id]))" :size="44" />
+            <TeamAvatar :ids="match.home_ids" :names="match.home_ids.map(id => nameOf([id]))" :size="44" />
             <span class="font-weight-bold text-truncate w-100">{{ homeName }}</span>
           </div>
 
           <span class="font-display font-weight-black text-uppercase opacity-40">vs</span>
 
           <div class="d-flex flex-column align-center ga-2 flex-1-1-0 overflow-hidden text-center">
-            <TeamAvatar :names="match.away_ids.map(id => nameOf([id]))" :size="44" />
+            <TeamAvatar :ids="match.away_ids" :names="match.away_ids.map(id => nameOf([id]))" :size="44" />
             <span class="font-weight-bold text-truncate w-100">{{ awayName }}</span>
           </div>
         </div>

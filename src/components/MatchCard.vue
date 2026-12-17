@@ -23,7 +23,7 @@
     </div>
 
     <div v-for="side in sides" :key="side.key" class="d-flex align-center ga-3 py-1">
-      <TeamAvatar :names="side.names" :size="26" />
+      <TeamAvatar :ids="side.ids" :names="side.names" :size="26" />
 
       <span
         :class="['flex-1-1-0 text-truncate', side.winner ? 'font-weight-bold' : 'font-weight-medium', {

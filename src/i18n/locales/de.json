@@ -489,6 +489,26 @@
     "nameHint": "Turnierleitung, Mitspielende und Fans sehen diesen Namen in jedem Turnier, bei dem du mitspielst.",
     "save": "Speichern",
     "saved": "Profil gespeichert",
-    "back": "Zurück"
+    "back": "Zurück",
+    "uploadPhoto": "Foto hochladen",
+    "changePhoto": "Foto ändern",
+    "removePhoto": "Entfernen",
+    "photoSaved": "Foto gespeichert",
+    "photoRemoved": "Foto entfernt",
+    "emailTitle": "E-Mail-Adresse",
+    "emailText": "Du meldest dich mit {email} an.",
+    "newEmail": "Neue E-Mail-Adresse",
+    "emailInvalid": "Gib eine gültige E-Mail-Adresse ein",
+    "changeEmail": "E-Mail ändern",
+    "emailSent": "Schau in beide Postfächer: Bestätige die Änderung von der alten und der neuen Adresse aus.",
+    "emailPending": "Warte auf die Bestätigung von {email}. Klicke auf die Links in den E-Mails, die wir geschickt haben.",
+    "passwordTitle": "Passwort",
+    "passwordText": "Lege ein Passwort fest, um dich ohne E-Mail-Link anzumelden, oder ändere dein bisheriges.",
+    "newPassword": "Neues Passwort",
+    "repeatPassword": "Passwort wiederholen",
+    "passwordShort": "Mindestens {n} Zeichen",
+    "passwordMismatch": "Die Passwörter stimmen nicht überein",
+    "changePassword": "Passwort speichern",
+    "passwordSaved": "Passwort gespeichert"
   }
 }

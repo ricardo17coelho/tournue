@@ -76,6 +76,7 @@ const de: HelpContent = {
             ] },
             { type: 'p', text: 'Nach der Anmeldung zeigt *Meine Turniere* alle Turniere, die du organisierst, und unter *Ich spiele mit* die Turniere, bei denen du als Spieler dabei bist.' },
             { type: 'p', text: '**Dein Name** ist der Name aus deinem Profil und gilt in jedem Turnier, bei dem du mitspielst. Du änderst ihn im Benutzermenü unter *Profil*; deine Anmeldungen in Turnieren werden automatisch umbenannt (Teamnamen bleiben, wie sie sind).' },
+            { type: 'p', text: 'Ebenfalls unter *Profil*: ein **Foto** hochladen (erscheint im Benutzermenü und neben deinem Namen in Turnieren, in denen du allein spielst; Paare und Teams behalten ihre Initialen), deine **E-Mail-Adresse** ändern (bestätige die Änderung von der alten und der neuen Adresse aus) und ein **Passwort** festlegen oder ändern, damit du dich ohne E-Mail-Link anmelden kannst.' },
             { type: 'tip', text: 'Keine E-Mail erhalten? Spam-Ordner prüfen und eine Minute warten. Anmelde-E-Mails sind pro Stunde begrenzt, fordere also nicht viele Links hintereinander an.' },
           ],
         },

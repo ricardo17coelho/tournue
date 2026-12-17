@@ -19,6 +19,15 @@ await db.exec(`
   grant usage on schema auth to anon, authenticated;
   grant execute on function auth.uid() to anon, authenticated;
   create publication supabase_realtime;
+  create schema storage;
+  create table storage.buckets (id text primary key, name text not null, public boolean default false, file_size_limit bigint, allowed_mime_types text[]);
+  create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text references storage.buckets (id), name text not null, owner uuid);
+  alter table storage.objects enable row level security;
+  create function storage.foldername(name text) returns text[] language sql immutable as $$
+    select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'), 1) - 1] $$;
+  grant usage on schema storage to anon, authenticated;
+  grant all on storage.objects to authenticated;
+  grant execute on function storage.foldername(text) to anon, authenticated;
 `)
 await db.exec(migration)
 await db.exec(`
@@ -262,3 +271,38 @@ const teamRow = (await db.query(`select p.name, m.display_name from public.parti
 assert(teamRow.name === 'Lob' && teamRow.display_name === 'Lobster', 'profile rename keeps the team name, updates the member name')
 const hijack = await as('authenticated', U2, `update public.profiles set display_name = 'Hacked' where id = $1 returning id`, [U3])
 assert(hijack.rows.length === 0, 'players cannot rename someone else')
+
+// Avatars: everyone writes only in their own folder
+const bucket = (await db.query(`select public, file_size_limit from storage.buckets where id = 'avatars'`)).rows[0]
+assert(bucket?.public === true && Number(bucket.file_size_limit) === 1_048_576, 'public avatars bucket with a size limit')
+await as('authenticated', U3, `insert into storage.objects (bucket_id, name) values ('avatars', $1)`, [`${U3}/1.webp`])
+assert((await as('authenticated', U3, `select name from storage.objects where bucket_id = 'avatars'`)).rows.length === 1, 'user uploads an avatar to their own folder')
+await expectFail('cannot upload into someone else\'s avatar folder', () => as('authenticated', U2, `insert into storage.objects (bucket_id, name) values ('avatars', $1)`, [`${U3}/2.webp`]))
+await expectFail('anonymous visitors cannot upload avatars', () => as('anon', null, `insert into storage.objects (bucket_id, name) values ('avatars', $1)`, [`${U3}/3.webp`]))
+const wiped = await as('authenticated', U2, `delete from storage.objects where bucket_id = 'avatars' and name like $1 returning id`, [`${U3}/%`])
+assert(wiped.rows.length === 0, 'cannot delete someone else\'s avatar')
+const own = await as('authenticated', U3, `delete from storage.objects where bucket_id = 'avatars' and name like $1 returning id`, [`${U3}/%`])
+assert(own.rows.length === 1, 'user deletes their own avatar')
+
+// A solo player's entry shows their profile photo; teams do not
+const avatarOf = async (uid, tid) => (await db.query(`select p.avatar_url from public.participants p join public.participant_members m on m.participant_id = p.id where m.user_id = $1 and m.tournament_id = $2`, [uid, tid])).rows[0]?.avatar_url ?? null
+const ownPic = uid => `https://x.supabase.co/storage/v1/object/public/avatars/${uid}/1.webp`
+await as('authenticated', U3, `update public.profiles set avatar_url = $1 where id = $2`, [ownPic(U3), U3])
+assert(await avatarOf(U3, solo.id) === ownPic(U3), 'solo entry gets the player\'s photo')
+await as('authenticated', U3, `update public.profiles set avatar_url = 'https://evil.example/pixel.png' where id = $1`, [U3])
+assert(await avatarOf(U3, solo.id) === null, 'foreign picture URLs are not copied to entries')
+await as('authenticated', U3, `update public.profiles set avatar_url = $1 where id = $2`, [ownPic(U2), U3])
+assert(await avatarOf(U3, solo.id) === null, 'someone else\'s avatar file is not copied to entries')
+await as('authenticated', U3, `update public.profiles set avatar_url = $1 where id = $2`, [ownPic(U3), U3])
+await as('authenticated', U1, `update public.participants set avatar_url = 'https://evil.example/x.png' where id = (select participant_id from public.participant_members where user_id = $1 and tournament_id = $2)`, [U3, solo.id])
+assert(await avatarOf(U3, solo.id) === ownPic(U3), 'organisers cannot set an entry photo by hand')
+await as('authenticated', U3, `update public.profiles set avatar_url = null where id = $1`, [U3])
+assert(await avatarOf(U3, solo.id) === null, 'removing the photo clears it on entries')
+await as('authenticated', U4, `update public.profiles set avatar_url = $1 where id = $2`, [ownPic(U4), U4])
+assert(await avatarOf(U4, pad.id) === null, 'team entries keep no photo')
+const U7 = '77777777-7777-7777-7777-777777777777'
+await db.exec(`insert into auth.users (id, email) values ('${U7}', 'p7@example.com')`)
+await as('authenticated', U7, `update public.profiles set avatar_url = $1 where id = $2`, [ownPic(U7), U7])
+const open = (await as('authenticated', U1, `insert into public.tournaments (name, sport, status, registration_mode, require_account) values ('Open', 'chess', 'registration', 'open', true) returning id, slug`)).rows[0]
+await rpc(U7, `select public.join_tournament($1)`, [open.slug])
+assert(await avatarOf(U7, open.id) === ownPic(U7), 'a player with a photo joins: the entry shows it')

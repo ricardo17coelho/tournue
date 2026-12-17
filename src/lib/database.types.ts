@@ -82,6 +82,8 @@ export type ParticipantRow = {
   members: string[]
   meta: Json
   checked_in: boolean
+  /** Solo players: the photo from their profile (kept in sync by the database) */
+  avatar_url: string | null
   created_at: string
   updated_at: string
 }
@@ -239,7 +241,7 @@ export type Database = {
       | 'created_at' | 'updated_at'>
       tournament_staff: Table<StaffRow, 'created_at'>
       participants: Table<ParticipantRow,
-        'id' | 'kind' | 'registration_status' | 'seed' | 'members' | 'meta' | 'checked_in' | 'created_at' | 'updated_at'>
+        'id' | 'kind' | 'registration_status' | 'seed' | 'members' | 'meta' | 'checked_in' | 'avatar_url' | 'created_at' | 'updated_at'>
       participant_members: Table<ParticipantMemberRow, 'joined_at'>
       participant_codes: Table<ParticipantCodeRow, 'code' | 'created_at'>
       tournament_invites: Table<TournamentInviteRow,

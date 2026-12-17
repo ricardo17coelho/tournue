@@ -84,7 +84,7 @@
         <TransitionGroup class="pa-2 pt-1 ma-0" name="plist" tag="ol">
           <li v-for="(p, i) in confirmed" :key="p.id" class="plist__item d-flex align-center ga-3 pa-2 rounded-lg">
             <v-avatar class="tabular text-label-medium font-weight-bold text-disabled" size="26">{{ i + 1 }}</v-avatar>
-            <TeamAvatar :names="[p.name]" :size="32" />
+            <TeamAvatar :names="[p.name]" :size="32" :urls="[p.avatar_url]" />
 
             <div class="flex-1-1-0 overflow-hidden">
               <div class="d-flex align-center ga-2">

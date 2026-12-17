@@ -76,6 +76,7 @@ const pt: HelpContent = {
             ] },
             { type: 'p', text: 'Depois de entrares, *Os meus torneios* mostra todos os torneios que organizas e, em *Onde jogo*, aqueles em que te inscreveste como jogador.' },
             { type: 'p', text: '**O teu nome** é o nome do teu perfil e é usado em todos os torneios em que jogas. Muda-o no menu de utilizador em *Perfil*; as tuas inscrições nos torneios são renomeadas automaticamente (os nomes das equipas mantêm-se).' },
+            { type: 'p', text: 'Também em *Perfil*: carrega uma **foto** (aparece no menu de utilizador e junto ao teu nome nos torneios em que jogas sozinho; pares e equipas mantêm as iniciais), muda o teu **endereço de email** (confirma a alteração a partir do endereço antigo e do novo) e define ou muda a tua **palavra-passe**, para iniciares sessão sem ligação por email.' },
             { type: 'tip', text: 'Não recebeste o email? Vê a pasta de spam e espera um minuto. Os emails de acesso são limitados por hora, por isso evita pedir muitos links seguidos.' },
           ],
         },

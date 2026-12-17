@@ -13,7 +13,8 @@ import type {
 import type { EntryState } from '@/lib/registration'
 import type { RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js'
 import type { MaybeRefOrGetter, Ref } from 'vue'
-import { computed, onScopeDispose, ref, shallowRef, toValue, watch } from 'vue'
+import { computed, onScopeDispose, provide, ref, shallowRef, toValue, watch } from 'vue'
+import { PARTICIPANT_AVATAR } from '@/lib/avatars'
 import { entrySizeBounds, entryState } from '@/lib/registration'
 import { supabase } from '@/lib/supabase'
 
@@ -213,6 +214,7 @@ export function useLiveTournament (by: {
   const seeded = computed(() => participants.value.toSorted((a, b) =>
     (a.seed ?? Number.MAX_SAFE_INTEGER) - (b.seed ?? Number.MAX_SAFE_INTEGER) || a.created_at.localeCompare(b.created_at)))
   const participantsById = computed(() => new Map(participants.value.map(p => [p.id, p])))
+  provide(PARTICIPANT_AVATAR, id => participantsById.value.get(id)?.avatar_url)
   const nameOf = (ids: readonly string[], fallback = '–') =>
     ids.length === 0 ? fallback : ids.map(id => participantsById.value.get(id)?.name ?? '?').join(' / ')
 

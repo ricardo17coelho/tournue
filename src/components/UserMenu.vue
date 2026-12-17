@@ -8,18 +8,14 @@
         icon
         variant="text"
       >
-        <v-avatar :color="avatarUrl ? undefined : `hsl(${nameHue(name)} 55% 42%)`" :image="avatarUrl" size="34">
-          <span v-if="!avatarUrl" class="text-label-large font-weight-bold text-white">{{ initials(name) }}</span>
-        </v-avatar>
+        <UserAvatar :name="name" :size="34" :url="auth.avatarUrl" />
       </v-btn>
     </template>
 
     <v-list density="comfortable" min-width="260" nav>
       <v-list-item class="mb-1" lines="two" :subtitle="email" :title="name">
         <template #prepend>
-          <v-avatar :color="avatarUrl ? undefined : `hsl(${nameHue(name)} 55% 42%)`" :image="avatarUrl" size="40">
-            <span v-if="!avatarUrl" class="text-label-large font-weight-bold text-white">{{ initials(name) }}</span>
-          </v-avatar>
+          <UserAvatar :name="name" :size="40" :url="auth.avatarUrl" />
         </template>
       </v-list-item>
 
@@ -86,9 +82,9 @@
   import { useI18n } from 'vue-i18n'
   import { useRouter } from 'vue-router'
   import { useTheme } from 'vuetify'
+  import UserAvatar from '@/components/UserAvatar.vue'
   import { LOCALES, setLocale } from '@/i18n'
   import { savedThemeMode, saveThemeMode, THEME_MODES } from '@/lib/theme'
-  import { initials, nameHue } from '@/lib/ui'
   import { useAuthStore } from '@/stores/auth'
 
   const THEME_ICONS: Record<ThemeMode, string> = {
@@ -103,10 +99,8 @@
   const router = useRouter()
   const themeMode = ref<ThemeMode>(savedThemeMode())
 
-  const meta = computed(() => auth.user?.user_metadata ?? {})
   const email = computed(() => auth.user?.email ?? '')
-  const name = computed<string>(() => meta.value.display_name || meta.value.full_name || meta.value.name || email.value.split('@', 1)[0] || '?')
-  const avatarUrl = computed<string | undefined>(() => meta.value.avatar_url || meta.value.picture || undefined)
+  const name = computed(() => auth.displayName || '?')
 
   const currentLanguage = computed(() => LOCALES.find(l => l.code === locale.value)?.label ?? '')
 

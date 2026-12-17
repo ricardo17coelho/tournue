@@ -38,7 +38,7 @@
 
         <td class="standings__name w-100 px-2">
           <span class="d-flex align-center ga-3">
-            <TeamAvatar :names="[nameOf([row.id])]" :size="26" />
+            <TeamAvatar :ids="[row.id]" :names="[nameOf([row.id])]" :size="26" />
             <span class="text-truncate font-weight-medium">{{ nameOf([row.id]) }}</span>
           </span>
         </td>

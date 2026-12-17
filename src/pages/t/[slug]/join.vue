@@ -32,7 +32,7 @@
             </div>
 
             <div class="d-flex align-center ga-3 pa-4 border rounded-lg mb-6">
-              <TeamAvatar :names="[entry.name]" :size="40" />
+              <TeamAvatar :names="[entry.name]" :size="40" :urls="[isTeam ? null : auth.avatarUrl]" />
 
               <div class="flex-1-1-0 overflow-hidden">
                 <div class="text-title-medium font-weight-bold text-truncate">{{ entry.name }}</div>

@@ -76,6 +76,7 @@ const en: HelpContent = {
             ] },
             { type: 'p', text: 'After signing in, *My tournaments* lists every tournament you organise and, under *Playing in*, the ones you joined as a player.' },
             { type: 'p', text: '**Your name** is the name from your profile and is used in every tournament you play in. Change it in the user menu under *Profile*; your entries in tournaments are renamed automatically (team names stay as they are).' },
+            { type: 'p', text: 'Also under *Profile*: upload a **photo** (shown in the user menu and next to your name in tournaments you play in alone; pairs and teams keep their initials), change your **email address** (confirm the change from both the old and the new address) and set or change your **password**, so you can sign in without an email link.' },
             { type: 'tip', text: 'No email arrived? Check your spam folder and wait a minute. Sign-in emails are limited per hour, so avoid requesting many links in a row.' },
           ],
         },
